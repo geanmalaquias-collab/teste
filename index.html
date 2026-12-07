@@ -1,2705 +1,474 @@
 <!doctype html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Hub&Ops - Revenue Operations que Transformam</title>
-        <meta
-            name="description"
-            content="Especialistas em Revenue Operations que transformam operações de vendas, marketing e sucesso do cliente em máquinas de crescimento previsível."
-        />
-
-        <!-- Open Graph -->
-        <meta
-            property="og:title"
-            content="Hub&Ops - Revenue Operations que Transformam"
-        />
-        <meta
-            property="og:description"
-            content="Especialistas em Revenue Operations que transformam operações de vendas, marketing e sucesso do cliente em máquinas de crescimento previsível."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://hubops.com.br" />
-
-        <!-- Google Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-            rel="stylesheet"
-        />
-
-        <!-- Tailwind CSS CDN -->
-        <script src="https://cdn.tailwindcss.com"></script>
-
-        <!-- Custom CSS -->
-        <style>
-            :root {
-                --primary: #fd7958;
-                --secondary: #16355b;
-                --background: #ffffff;
-                --foreground: #1e293b;
-            }
-
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-            }
-
-            body {
-                font-family: "Inter", sans-serif;
-                line-height: 1.6;
-                color: var(--foreground);
-                background: var(--background);
-            }
-
-            .smooth-scroll {
-                scroll-behavior: smooth;
-            }
-
-            .gradient-text {
-                background: linear-gradient(135deg, #1e293b, #334155);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-            }
-
-            /* Navigation Styles */
-            .nav-scrolled {
-                background: rgba(255, 255, 255, 0.95);
-                backdrop-filter: blur(12px);
-                border-bottom: 1px solid rgba(229, 231, 235, 0.5);
-                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            }
-
-            .nav-default {
-                background: linear-gradient(
-                    to right,
-                    rgba(22, 53, 91, 0.95),
-                    rgba(30, 58, 138, 0.95)
-                );
-                backdrop-filter: blur(12px);
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            }
-
-            /* Hero Section */
-            .hero-container {
-                min-height: 100vh;
-                background: linear-gradient(
-                    135deg,
-                    #0f172a 0%,
-                    #1e293b 50%,
-                    #334155 100%
-                );
-                position: relative;
-                overflow: hidden;
-            }
-
-            .hero-container::before {
-                content: "";
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: radial-gradient(
-                    circle at 30% 50%,
-                    rgba(253, 121, 88, 0.1) 0%,
-                    transparent 50%
-                );
-                pointer-events: none;
-            }
-
-            /* Ecosystem Styles */
-            .ecosystem-container {
-                padding: 60px 20px;
-                background: #ffffff;
-                position: relative;
-            }
-
-            .ecosystem-title {
-                font-size: 2.5rem;
-                font-weight: 600;
-                color: #1e293b;
-                margin-bottom: 12px;
-                line-height: 1.2;
-                text-align: center;
-            }
-
-            .ecosystem-subtitle {
-                font-size: 1.1rem;
-                color: #64748b;
-                line-height: 1.5;
-                max-width: 500px;
-                margin: 0 auto;
-                text-align: center;
-            }
-
-            .timeline-line {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                gap: 200px;
-                margin-bottom: 40px;
-                position: relative;
-            }
-
-            .timeline-line::before {
-                content: "";
-                position: absolute;
-                top: 50%;
-                left: 50%;
-                transform: translateX(-50%);
-                width: 400px;
-                height: 2px;
-                background: #e2e8f0;
-                z-index: 0;
-            }
-
-            .timeline-dot {
-                width: 16px;
-                height: 16px;
-                border-radius: 50%;
-                background: #94a3b8;
-                position: relative;
-                z-index: 2;
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                cursor: pointer;
-            }
-
-            .timeline-dot.active {
-                transform: scale(1.3);
-                box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
-            }
-
-            .timeline-dot.green {
-                background: #10b981;
-            }
-            .timeline-dot.amber {
-                background: #f59e0b;
-            }
-            .timeline-dot.purple {
-                background: #8b5cf6;
-            }
-
-            .steps-container {
-                display: flex;
-                justify-content: center;
-                align-items: stretch;
-                gap: 60px;
-            }
-
-            .timeline-step {
-                position: relative;
-                width: 350px;
-                cursor: pointer;
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                display: flex;
-                flex-direction: column;
-                opacity: 1;
-            }
-
-            .timeline-step:hover {
-                transform: translateY(-2px);
-            }
-
-            .step-card {
-                background: white;
-                border-radius: 16px;
-                overflow: hidden;
-                box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
-                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-                border: 1px solid #f1f5f9;
-                height: 100%;
-                display: flex;
-                flex-direction: column;
-            }
-
-            .timeline-step:hover .step-card {
-                transform: translateY(-4px);
-                box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
-            }
-
-            .timeline-step.green:hover .step-card {
-                border-color: #10b981;
-                box-shadow: 0 8px 40px rgba(16, 185, 129, 0.15);
-            }
-
-            .timeline-step.amber:hover .step-card {
-                border-color: #f59e0b;
-                box-shadow: 0 8px 40px rgba(245, 158, 11, 0.15);
-            }
-
-            .timeline-step.purple:hover .step-card {
-                border-color: #8b5cf6;
-                box-shadow: 0 8px 40px rgba(139, 92, 246, 0.15);
-            }
-
-            .card-image {
-                position: relative;
-                height: 200px;
-                overflow: hidden;
-            }
-
-            .card-image img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-
-            .timeline-step:hover .card-image img {
-                transform: scale(1.1);
-            }
-
-            .image-overlay {
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                opacity: 0;
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-
-            .timeline-step.green:hover .image-overlay {
-                background: linear-gradient(
-                    135deg,
-                    rgba(16, 185, 129, 0.8),
-                    rgba(5, 150, 105, 0.6)
-                );
-                opacity: 1;
-            }
-
-            .timeline-step.amber:hover .image-overlay {
-                background: linear-gradient(
-                    135deg,
-                    rgba(245, 158, 11, 0.8),
-                    rgba(217, 119, 6, 0.6)
-                );
-                opacity: 1;
-            }
-
-            .timeline-step.purple:hover .image-overlay {
-                background: linear-gradient(
-                    135deg,
-                    rgba(139, 92, 246, 0.8),
-                    rgba(124, 58, 237, 0.6)
-                );
-                opacity: 1;
-            }
-
-            .step-icon {
-                width: 48px;
-                height: 48px;
-                color: white;
-                stroke-width: 1.5;
-            }
-
-            .card-body {
-                padding: 30px 25px;
-                display: flex;
-                flex-direction: column;
-                flex-grow: 1;
-                min-height: 300px;
-                justify-content: space-between;
-            }
-
-            .step-title {
-                font-size: 1.5rem;
-                font-weight: 700;
-                color: #1e293b;
-                margin-bottom: 12px;
-                line-height: 1.3;
-            }
-
-            .step-description {
-                font-size: 1rem;
-                color: #64748b;
-                line-height: 1.6;
-                margin-bottom: 20px;
-            }
-
-            .step-features {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 8px;
-                margin-bottom: 25px;
-            }
-
-            .feature-tag {
-                background: #f8fafc;
-                color: #64748b;
-                font-size: 0.75rem;
-                font-weight: 500;
-                padding: 4px 10px;
-                border-radius: 12px;
-                border: 1px solid #e2e8f0;
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-
-            .timeline-step.green:hover .feature-tag {
-                background: #f0fdf4;
-                border-color: #bbf7d0;
-                color: #059669;
-            }
-
-            .timeline-step.amber:hover .feature-tag {
-                background: #fffbeb;
-                border-color: #fde68a;
-                color: #d97706;
-            }
-
-            .timeline-step.purple:hover .feature-tag {
-                background: #faf5ff;
-                border-color: #ddd6fe;
-                color: #7c3aed;
-            }
-
-            .step-cta {
-                background: #64748b;
-                color: white;
-                border: none;
-                padding: 10px 20px;
-                border-radius: 8px;
-                font-weight: 500;
-                font-size: 0.9rem;
-                cursor: pointer;
-                width: 100%;
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            }
-
-            .timeline-step.green:hover .step-cta {
-                background: #10b981;
-            }
-
-            .timeline-step.amber:hover .step-cta {
-                background: #f59e0b;
-            }
-
-            .timeline-step.purple:hover .step-cta {
-                background: #8b5cf6;
-            }
-
-            .step-cta:hover {
-                transform: translateY(-1px);
-            }
-
-            /* Target Audience Section */
-            .target-badge {
-                background: rgba(255, 255, 255, 0.8);
-                border: 1px solid #d1d5db;
-                border-radius: 50px;
-                padding: 20px 32px;
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                cursor: pointer;
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                position: relative;
-                overflow: hidden;
-            }
-
-            .target-badge:hover {
-                border-color: var(--secondary);
-                background: rgba(22, 53, 91, 0.1);
-                transform: scale(1.05);
-                box-shadow: 0 4px 12px rgba(22, 53, 91, 0.2);
-            }
-
-            .target-badge .icon {
-                width: 24px;
-                height: 24px;
-                color: var(--secondary);
-                transition: all 0.3s;
-            }
-
-            .target-badge:hover .icon {
-                transform: scale(1.1) rotate(3deg);
-            }
-
-            .target-badge span {
-                font-weight: 600;
-                color: #1f2937;
-                transition: color 0.3s;
-            }
-
-            .target-badge:hover span {
-                color: var(--secondary);
-            }
-
-            /* WhatsApp Float */
-            .whatsapp-float {
-                position: fixed;
-                bottom: 24px;
-                right: 24px;
-                width: 60px;
-                height: 60px;
-                background: #25d366;
-                border-radius: 50%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
-                z-index: 1000;
-                transition: all 0.3s ease;
-                cursor: pointer;
-            }
-
-            .whatsapp-float:hover {
-                transform: scale(1.1);
-                box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
-            }
-
-            /* Responsive */
-            @media (max-width: 768px) {
-                .timeline-line {
-                    display: none;
-                }
-
-                .steps-container {
-                    flex-direction: column;
-                    gap: 30px;
-                    align-items: center;
-                }
-
-                .ecosystem-title {
-                    font-size: 2rem;
-                }
-
-                .timeline-step {
-                    width: 320px;
-                    max-width: 90vw;
-                }
-
-                .hero-container {
-                    min-height: 80vh;
-                }
-            }
-
-            /* Loading animation */
-            .loading {
-                opacity: 0;
-                animation: fadeIn 0.5s ease-in-out forwards;
-            }
-
-            @keyframes fadeIn {
-                to {
-                    opacity: 1;
-                }
-            }
-        </style>
-    </head>
-    <body class="smooth-scroll">
-        <!-- Navigation -->
-        <nav
-            id="navigation"
-            class="fixed top-0 left-0 right-0 z-50 nav-default transition-all duration-500"
-        >
-            <div
-                class="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-orange-500 via-orange-400 to-pink-400"
-            ></div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center h-18 py-2">
-                    <!-- Logo -->
-                    <div class="flex items-center">
-                        <span
-                            class="text-3xl font-bold leading-none transition-colors duration-300"
-                        >
-                            <span id="logo-hub" class="text-white">Hub</span>
-                            <span class="text-orange-500">&</span>
-                            <span id="logo-ops" class="text-white">Ops</span>
-                        </span>
-                    </div>
-
-                    <!-- Desktop Navigation -->
-                    <div class="hidden md:flex items-center space-x-1">
-                        <button
-                            onclick="scrollToSection('inicio')"
-                            class="nav-link relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 hover:scale-105 group text-white/90 hover:text-white hover:bg-white/10"
-                        >
-                            <span class="relative z-10">Início</span>
-                            <div
-                                class="absolute inset-0 bg-gradient-to-r from-orange-500/0 via-orange-500/5 to-orange-500/0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                            ></div>
-                        </button>
-
-                        <button
-                            onclick="scrollToSection('ecossistema')"
-                            class="nav-link relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 hover:scale-105 group text-white/90 hover:text-white hover:bg-white/10"
-                        >
-                            <span class="relative z-10">Ecossistema</span>
-                            <div
-                                class="absolute inset-0 bg-gradient-to-r from-orange-500/0 via-orange-500/5 to-orange-500/0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                            ></div>
-                        </button>
-
-                        <button
-                            onclick="scrollToSection('beneficios')"
-                            class="nav-link relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 hover:scale-105 group text-white/90 hover:text-white hover:bg-white/10"
-                        >
-                            <span class="relative z-10">Benefícios</span>
-                            <div
-                                class="absolute inset-0 bg-gradient-to-r from-orange-500/0 via-orange-500/5 to-orange-500/0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                            ></div>
-                        </button>
-
-                        <button
-                            onclick="scrollToSection('depoimentos')"
-                            class="nav-link relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 hover:scale-105 group text-white/90 hover:text-white hover:bg-white/10"
-                        >
-                            <span class="relative z-10">Depoimentos</span>
-                            <div
-                                class="absolute inset-0 bg-gradient-to-r from-orange-500/0 via-orange-500/5 to-orange-500/0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                            ></div>
-                        </button>
-
-                        <!-- Login Button -->
-                        <div class="ml-4 relative">
-                            <button
-                                onclick="window.location.href='/login'"
-                                class="relative overflow-hidden px-4 py-2.5 rounded-xl font-medium transition-all duration-300 transform hover:scale-105 group bg-blue-500 hover:bg-blue-600 text-white shadow-md hover:shadow-lg"
-                            >
-                                <span
-                                    class="relative z-10 flex items-center space-x-2"
-                                >
-                                    <svg
-                                        class="w-4 h-4"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            stroke-width="2"
-                                            d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"
-                                        ></path>
-                                    </svg>
-                                    <span>Login</span>
-                                </span>
-                            </button>
-                        </div>
-
-                        <!-- CTA Button -->
-                        <div class="ml-2 relative">
-                            <button
-                                onclick="openCalendarModal()"
-                                class="relative overflow-hidden px-6 py-2.5 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 group bg-white text-blue-900 hover:bg-white/95 shadow-lg hover:shadow-2xl"
-                            >
-                                <span
-                                    class="relative z-10 flex items-center space-x-2"
-                                >
-                                    <svg
-                                        class="w-4 h-4"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <rect
-                                            x="3"
-                                            y="4"
-                                            width="18"
-                                            height="18"
-                                            rx="2"
-                                            ry="2"
-                                        ></rect>
-                                        <line
-                                            x1="16"
-                                            y1="2"
-                                            x2="16"
-                                            y2="6"
-                                        ></line>
-                                        <line
-                                            x1="8"
-                                            y1="2"
-                                            x2="8"
-                                            y2="6"
-                                        ></line>
-                                        <line
-                                            x1="3"
-                                            y1="10"
-                                            x2="21"
-                                            y2="10"
-                                        ></line>
-                                    </svg>
-                                    <span>Fale Conosco</span>
-                                    <svg
-                                        class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <line
-                                            x1="5"
-                                            y1="12"
-                                            x2="19"
-                                            y2="12"
-                                        ></line>
-                                        <polyline
-                                            points="12,5 19,12 12,19"
-                                        ></polyline>
-                                    </svg>
-                                </span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Mobile menu button -->
-                    <div class="md:hidden">
-                        <button
-                            id="mobile-menu-toggle"
-                            class="relative w-10 h-10 rounded-lg transition-all duration-300 text-white hover:text-white hover:bg-white/10"
-                        >
-                            <svg
-                                class="h-6 w-6 mx-auto"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M4 6h16M4 12h16M4 18h16"
-                                ></path>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mobile menu -->
-            <div
-                id="mobile-menu"
-                class="hidden md:hidden px-4 py-4 space-y-2 backdrop-blur-lg border-t bg-blue-900/95 border-white/10"
-            >
-                <button
-                    onclick="scrollToSection('inicio'); closeMobileMenu();"
-                    class="block w-full px-4 py-3 text-sm font-medium rounded-lg text-left transition-all duration-300 hover:scale-[1.02] text-white hover:text-white hover:bg-white/10"
-                >
-                    Início
-                </button>
-                <button
-                    onclick="scrollToSection('ecossistema'); closeMobileMenu();"
-                    class="block w-full px-4 py-3 text-sm font-medium rounded-lg text-left transition-all duration-300 hover:scale-[1.02] text-white hover:text-white hover:bg-white/10"
-                >
-                    Ecossistema
-                </button>
-                <button
-                    onclick="scrollToSection('beneficios'); closeMobileMenu();"
-                    class="block w-full px-4 py-3 text-sm font-medium rounded-lg text-left transition-all duration-300 hover:scale-[1.02] text-white hover:text-white hover:bg-white/10"
-                >
-                    Benefícios
-                </button>
-                <button
-                    onclick="scrollToSection('depoimentos'); closeMobileMenu();"
-                    class="block w-full px-4 py-3 text-sm font-medium rounded-lg text-left transition-all duration-300 hover:scale-[1.02] text-white hover:text-white hover:bg-white/10"
-                >
-                    Depoimentos
-                </button>
-
-                <div class="pt-2 space-y-2">
-                    <button
-                        onclick="window.location.href='/login'"
-                        class="w-full px-4 py-3 rounded-xl font-medium transition-all duration-300 transform hover:scale-[1.02] bg-blue-500 hover:bg-blue-600 text-white shadow-md hover:shadow-lg"
-                    >
-                        <span
-                            class="flex items-center justify-center space-x-2"
-                        >
-                            <svg
-                                class="w-4 h-4"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"
-                                ></path>
-                            </svg>
-                            <span>Login</span>
-                        </span>
-                    </button>
-
-                    <button
-                        onclick="openCalendarModal(); closeMobileMenu();"
-                        class="w-full bg-orange-500 hover:bg-orange-600 text-white px-4 py-3 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02] group"
-                    >
-                        <span
-                            class="flex items-center justify-center space-x-2"
-                        >
-                            <svg
-                                class="w-4 h-4"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <rect
-                                    x="3"
-                                    y="4"
-                                    width="18"
-                                    height="18"
-                                    rx="2"
-                                    ry="2"
-                                ></rect>
-                                <line x1="16" y1="2" x2="16" y2="6"></line>
-                                <line x1="8" y1="2" x2="8" y2="6"></line>
-                                <line x1="3" y1="10" x2="21" y2="10"></line>
-                            </svg>
-                            <span>Fale Conosco</span>
-                            <svg
-                                class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                <polyline points="12,5 19,12 12,19"></polyline>
-                            </svg>
-                        </span>
-                    </button>
-                </div>
-            </div>
-        </nav>
-
-        <!-- Hero Section -->
-        <section
-            id="inicio"
-            class="hero-container flex items-center justify-center"
-        >
-            <div
-                class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
-            >
-                <div class="loading">
-                    <h1
-                        class="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight"
-                    >
-                        Revenue Operations que
-                        <span class="text-orange-500 block">Transformam</span>
-                    </h1>
-
-                    <p
-                        class="text-xl sm:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed"
-                    >
-                        Especializamos em conectar Marketing, Vendas e Sucesso
-                        do Cliente em operações de alta performance que aceleram
-                        o crescimento previsível.
-                    </p>
-
-                    <div
-                        class="flex flex-col sm:flex-row gap-4 justify-center items-center"
-                    >
-                        <button
-                            onclick="openCalendarModal()"
-                            class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
-                        >
-                            Comece Sua Transformação
-                        </button>
-
-                        <button
-                            onclick="scrollToSection('ecossistema')"
-                            class="border-2 border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 rounded-xl text-lg font-semibold transition-all duration-300 transform hover:scale-105"
-                        >
-                            Conheça Nosso Ecossistema
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Quem Somos Section -->
-        <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-900">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-12">
-                    <h2 class="text-5xl font-semibold text-white mb-4">
-                        Quem Somos
-                    </h2>
-
-                    <div class="max-w-4xl mx-auto">
-                        <p
-                            class="text-lg sm:text-xl text-gray-300 leading-relaxed mb-6"
-                        >
-                            Somos uma agência especializada em Revenue
-                            Operations que transforma operações de vendas,
-                            marketing e sucesso do cliente em máquinas de
-                            crescimento previsível e escalável.
-                        </p>
-
-                        <p class="text-base text-gray-400 leading-relaxed">
-                            Nossa equipe combina expertise técnica em CRM,
-                            automações e análise de dados com inteligência
-                            artificial para potencializar decisões estratégicas.
-                            Criamos soluções sob medida que geram resultados
-                            mensuráveis e ROI comprovado.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div
-                        class="bg-gray-800/50 border border-gray-700 rounded-xl p-6 hover:border-orange-500/30 transition-colors duration-300"
-                    >
-                        <div class="mb-4">
-                            <div
-                                class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center"
-                            >
-                                <svg
-                                    class="w-6 h-6 text-orange-500"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
-                                    ></path>
-                                </svg>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">
-                            Crescimento Previsível
-                        </h3>
-                        <p class="text-gray-300 leading-relaxed">
-                            Organizamos suas operações de vendas, marketing e
-                            sucesso do cliente para gerar crescimento
-                            consistente e escalável.
-                        </p>
-                    </div>
-
-                    <div
-                        class="bg-gray-800/50 border border-gray-700 rounded-xl p-6 hover:border-orange-500/30 transition-colors duration-300"
-                    >
-                        <div class="mb-4">
-                            <div
-                                class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center"
-                            >
-                                <svg
-                                    class="w-6 h-6 text-orange-500"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"
-                                    ></path>
-                                </svg>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">
-                            Implementação Completa
-                        </h3>
-                        <p class="text-gray-300 leading-relaxed">
-                            Configuramos seu CRM, automações e processos com
-                            acompanhamento especializado até os resultados
-                            aparecerem.
-                        </p>
-                    </div>
-
-                    <div
-                        class="bg-gray-800/50 border border-gray-700 rounded-xl p-6 hover:border-orange-500/30 transition-colors duration-300"
-                    >
-                        <div class="mb-4">
-                            <div
-                                class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center"
-                            >
-                                <svg
-                                    class="w-6 h-6 text-orange-500"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 00-2 2z"
-                                    ></path>
-                                </svg>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-semibold text-white mb-3">
-                            Resultados Mensuráveis
-                        </h3>
-                        <p class="text-gray-300 leading-relaxed">
-                            Entregamos relatórios claros, métricas de
-                            performance e insights para você tomar decisões
-                            baseadas em dados.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="text-center mt-12">
-                    <p
-                        class="text-gray-300 max-w-3xl mx-auto text-lg leading-relaxed"
-                    >
-                        Implementamos
-                        <span
-                            class="text-orange-500 font-bold bg-orange-500/15 px-1 py-0.5"
-                            >CRM</span
-                        >,
-                        <span
-                            class="text-orange-500 font-bold bg-orange-500/15 px-1 py-0.5 mx-1"
-                            >automações</span
-                        >
-                        e
-                        <span
-                            class="text-orange-500 font-bold bg-orange-500/15 px-1 py-0.5"
-                            >processos de vendas</span
-                        >
-                        que transformam sua operação em uma máquina de
-                        crescimento previsível e escalável.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Ecosystem Section -->
-        <section id="ecossistema" class="ecosystem-container">
-            <div class="ecosystem-header">
-                <h2 class="ecosystem-title">Um ecossistema completo</h2>
-                <p class="ecosystem-subtitle">
-                    Três unidades de negócio conectadas para gerar crescimento
-                    previsível
-                </p>
-            </div>
-
-            <div class="ecosystem-timeline max-w-5xl mx-auto">
-                <div class="timeline-line">
-                    <div id="dot-0" class="timeline-dot green"></div>
-                    <div id="dot-1" class="timeline-dot"></div>
-                    <div id="dot-2" class="timeline-dot"></div>
-                </div>
-
-                <div class="steps-container">
-                    <div id="step-0" class="timeline-step green">
-                        <div class="step-content">
-                            <div class="step-card">
-                                <div class="card-image">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"
-                                        alt="Educação Corporativa"
-                                    />
-                                    <div class="image-overlay">
-                                        <svg
-                                            class="step-icon"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            viewBox="0 0 24 24"
-                                        >
-                                            <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                stroke-width="2"
-                                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                                            ></path>
-                                        </svg>
-                                    </div>
-                                </div>
-
-                                <div class="card-body">
-                                    <h3 class="step-title">
-                                        Educação Corporativa
-                                    </h3>
-                                    <p class="step-description">
-                                        Programas de capacitação e
-                                        desenvolvimento em RevOps, marketing
-                                        digital e vendas para equipes de alta
-                                        performance.
-                                    </p>
-
-                                    <div class="step-features">
-                                        <span class="feature-tag"
-                                            >Treinamentos personalizados</span
-                                        >
-                                        <span class="feature-tag"
-                                            >Certificações RevOps</span
-                                        >
-                                        <span class="feature-tag"
-                                            >Mentorias especializadas</span
-                                        >
-                                    </div>
-
-                                    <button
-                                        class="step-cta"
-                                        onclick="openModal('educacao')"
-                                    >
-                                        Saiba mais
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="step-1" class="timeline-step amber">
-                        <div class="step-content">
-                            <div class="step-card">
-                                <div class="card-image">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"
-                                        alt="Implementação e Consultoria"
-                                    />
-                                    <div class="image-overlay">
-                                        <svg
-                                            class="step-icon"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            viewBox="0 0 24 24"
-                                        >
-                                            <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                stroke-width="2"
-                                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-                                            ></path>
-                                            <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                stroke-width="2"
-                                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                                            ></path>
-                                        </svg>
-                                    </div>
-                                </div>
-
-                                <div class="card-body">
-                                    <h3 class="step-title">
-                                        Implementação e Consultoria
-                                    </h3>
-                                    <p class="step-description">
-                                        Implementação completa de sistemas
-                                        RevOps, CRM e automações com consultoria
-                                        estratégica especializada.
-                                    </p>
-
-                                    <div class="step-features">
-                                        <span class="feature-tag"
-                                            >Implementação de CRM</span
-                                        >
-                                        <span class="feature-tag"
-                                            >Automações avançadas</span
-                                        >
-                                        <span class="feature-tag"
-                                            >Consultoria estratégica</span
-                                        >
-                                    </div>
-
-                                    <button
-                                        class="step-cta"
-                                        onclick="openModal('consultoria')"
-                                    >
-                                        Saiba mais
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="step-2" class="timeline-step purple">
-                        <div class="step-content">
-                            <div class="step-card">
-                                <div class="card-image">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"
-                                        alt="IA-Drive"
-                                    />
-                                    <div class="image-overlay">
-                                        <svg
-                                            class="step-icon"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            viewBox="0 0 24 24"
-                                        >
-                                            <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                stroke-width="2"
-                                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-                                            ></path>
-                                        </svg>
-                                    </div>
-                                </div>
-
-                                <div class="card-body">
-                                    <h3 class="step-title">IA-Drive</h3>
-                                    <p class="step-description">
-                                        Soluções de inteligência artificial
-                                        aplicadas ao RevOps, automação
-                                        inteligente e análise preditiva de
-                                        dados.
-                                    </p>
-
-                                    <div class="step-features">
-                                        <span class="feature-tag"
-                                            >IA para vendas</span
-                                        >
-                                        <span class="feature-tag"
-                                            >Análise preditiva</span
-                                        >
-                                        <span class="feature-tag"
-                                            >Automação inteligente</span
-                                        >
-                                    </div>
-
-                                    <button
-                                        class="step-cta"
-                                        onclick="openModal('ia-drive')"
-                                    >
-                                        Saiba mais
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Target Audience Section -->
-        <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-12">
-                    <h2 class="text-5xl font-semibold text-gray-900 mb-6">
-                        Para quem é a Hub<span class="text-orange-500">&</span
-                        >Ops?
-                    </h2>
-                    <p
-                        class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed"
-                    >
-                        Trabalhamos com empresas de todos os portes que querem
-                        <strong class="text-blue-900"
-                            >organizar suas operações</strong
-                        >
-                        e criar um sistema previsível de crescimento através de
-                        tecnologia e processos inteligentes.
-                    </p>
-                </div>
-
-                <div class="text-center">
-                    <div
-                        class="inline-flex flex-wrap justify-center gap-6 max-w-4xl"
-                    >
-                        <div class="target-badge">
-                            <svg
-                                class="icon"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                                ></path>
-                            </svg>
-                            <span>Enterprise</span>
-                        </div>
-
-                        <div class="target-badge">
-                            <svg
-                                class="icon"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
-                                ></path>
-                            </svg>
-                            <span>Scale-Up</span>
-                        </div>
-
-                        <div class="target-badge">
-                            <svg
-                                class="icon"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                                ></path>
-                            </svg>
-                            <span>Startup</span>
-                        </div>
-
-                        <div class="target-badge">
-                            <svg
-                                class="icon"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                                ></path>
-                            </svg>
-                            <span>Terceiro Setor</span>
-                        </div>
-                    </div>
-
-                    <p class="text-gray-500 mt-6 max-w-2xl mx-auto">
-                        Desde startups em crescimento até grandes corporações e
-                        organizações do terceiro setor, ajudamos a criar
-                        sistemas eficientes para um crescimento sustentável.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Benefits Section -->
-        <section
-            id="beneficios"
-            class="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-gradient-to-br from-blue-50/20 via-slate-50/30 to-white"
-        >
-            <div class="absolute inset-0 opacity-5">
-                <div
-                    class="absolute inset-0"
-                    style="
-                        background-image:
-                            linear-gradient(
-                                45deg,
-                                rgb(59 130 246) 1px,
-                                transparent 1px
-                            ),
-                            linear-gradient(
-                                -45deg,
-                                rgb(251 146 60) 1px,
-                                transparent 1px
-                            );
-                        background-size: 60px 60px;
-                    "
-                ></div>
-            </div>
-
-            <div class="relative max-w-6xl mx-auto">
-                <div class="text-center mb-8">
-                    <div
-                        class="inline-flex items-center space-x-2 bg-orange-500/10 backdrop-blur-sm border border-orange-500/20 rounded-full px-6 py-3 mb-8"
-                    >
-                        <svg
-                            class="w-5 h-5 text-orange-500"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
-                            ></path>
-                        </svg>
-                        <span class="text-sm font-semibold text-orange-500"
-                            >Resultados Comprovados</span
-                        >
-                    </div>
-                    <h2 class="text-5xl font-semibold mb-4 text-slate-900">
-                        Por que escolher a Hub<span class="text-orange-500"
-                            >&</span
-                        >Ops
-                    </h2>
-                    <p
-                        class="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed"
-                    >
-                        Resultados comprovados e ROI mensurável em cada projeto
-                    </p>
-                </div>
-
-                <div
-                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
-                >
-                    <div
-                        class="group relative bg-white/80 backdrop-blur-sm rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover:scale-105 border border-white/50 hover:border-blue-200/50 overflow-hidden"
-                    >
-                        <div
-                            class="absolute -top-4 -right-4 w-20 h-20 opacity-10 group-hover:opacity-20 transition-all duration-500 group-hover:rotate-12"
-                        >
-                            <div
-                                class="w-full h-full rounded-full bg-gradient-to-br from-blue-400/30 to-orange-400/30 blur-xl"
-                            ></div>
-                        </div>
-                        <div
-                            class="absolute -bottom-4 -left-4 w-16 h-16 opacity-10 group-hover:opacity-20 transition-all duration-500 group-hover:-rotate-12"
-                        >
-                            <div
-                                class="w-full h-full rounded-full bg-gradient-to-tr from-orange-400/30 to-blue-400/30 blur-xl"
-                            ></div>
-                        </div>
-
-                        <div class="relative z-10">
-                            <div class="flex items-center justify-between mb-3">
-                                <div
-                                    class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 bg-blue-500"
-                                >
-                                    <svg
-                                        class="w-5 h-5"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            stroke-width="2"
-                                            d="M13 10V3L4 14h7v7l9-11h-7z"
-                                        ></path>
-                                    </svg>
-                                </div>
-                                <svg
-                                    class="w-4 h-4 text-gray-300 group-hover:text-orange-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="m7 7 10 10M7 17l10-10"
-                                    ></path>
-                                </svg>
-                            </div>
-
-                            <div class="flex flex-col h-full">
-                                <div class="flex-grow">
-                                    <h3
-                                        class="text-lg font-bold text-gray-900 mb-1 group-hover:text-orange-500 transition-colors duration-300"
-                                    >
-                                        Eficiência Operacional
-                                    </h3>
-                                    <p
-                                        class="text-gray-600 text-xs leading-relaxed mb-3"
-                                    >
-                                        Automatize processos repetitivos e
-                                        elimine gargalos operacionais com nossa
-                                        metodologia comprovada
-                                    </p>
-                                </div>
-
-                                <div
-                                    class="bg-gradient-to-r from-blue-50 to-orange-50 rounded-xl p-4 group-hover:from-blue-100 group-hover:to-orange-100 transition-all duration-500 mb-2 border border-blue-100/50"
-                                >
-                                    <div
-                                        class="flex items-center justify-between"
-                                    >
-                                        <div>
-                                            <div
-                                                class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-orange-600"
-                                            >
-                                                40%
-                                            </div>
-                                            <div
-                                                class="text-xs text-slate-600 font-semibold"
-                                            >
-                                                redução de custos
-                                            </div>
-                                        </div>
-                                        <div
-                                            class="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md group-hover:scale-110 transition-all duration-300"
-                                        >
-                                            <svg
-                                                class="w-4 h-4 text-blue-500"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                viewBox="0 0 24 24"
-                                            >
-                                                <path
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    stroke-width="2"
-                                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 00-2 2z"
-                                                ></path>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="space-y-0.5 mt-auto">
-                                    <div class="flex items-center space-x-1">
-                                        <svg
-                                            class="w-2 h-2 text-green-500 flex-shrink-0"
-                                            fill="currentColor"
-                                            viewBox="0 0 20 20"
-                                        >
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                                clip-rule="evenodd"
-                                            ></path>
-                                        </svg>
-                                        <span class="text-xs text-gray-600"
-                                            >Automação de processos</span
-                                        >
-                                    </div>
-                                    <div class="flex items-center space-x-1">
-                                        <svg
-                                            class="w-2 h-2 text-green-500 flex-shrink-0"
-                                            fill="currentColor"
-                                            viewBox="0 0 20 20"
-                                        >
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                                clip-rule="evenodd"
-                                            ></path>
-                                        </svg>
-                                        <span class="text-xs text-gray-600"
-                                            >Eliminação de gargalos</span
-                                        >
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- More benefit cards would follow the same pattern -->
-                    <!-- For brevity, I'll include just one more -->
-
-                    <div
-                        class="group relative bg-white/80 backdrop-blur-sm rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover:scale-105 border border-white/50 hover:border-blue-200/50 overflow-hidden"
-                    >
-                        <div
-                            class="absolute -top-4 -right-4 w-20 h-20 opacity-10 group-hover:opacity-20 transition-all duration-500 group-hover:rotate-12"
-                        >
-                            <div
-                                class="w-full h-full rounded-full bg-gradient-to-br from-blue-400/30 to-orange-400/30 blur-xl"
-                            ></div>
-                        </div>
-                        <div
-                            class="absolute -bottom-4 -left-4 w-16 h-16 opacity-10 group-hover:opacity-20 transition-all duration-500 group-hover:-rotate-12"
-                        >
-                            <div
-                                class="w-full h-full rounded-full bg-gradient-to-tr from-orange-400/30 to-blue-400/30 blur-xl"
-                            ></div>
-                        </div>
-
-                        <div class="relative z-10">
-                            <div class="flex items-center justify-between mb-3">
-                                <div
-                                    class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 bg-orange-500"
-                                >
-                                    <svg
-                                        class="w-5 h-5"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            stroke-width="2"
-                                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 00-2 2z"
-                                        ></path>
-                                    </svg>
-                                </div>
-                                <svg
-                                    class="w-4 h-4 text-gray-300 group-hover:text-orange-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="m7 7 10 10M7 17l10-10"
-                                    ></path>
-                                </svg>
-                            </div>
-
-                            <div class="flex flex-col h-full">
-                                <div class="flex-grow">
-                                    <h3
-                                        class="text-lg font-bold text-gray-900 mb-1 group-hover:text-orange-500 transition-colors duration-300"
-                                    >
-                                        Data Driven
-                                    </h3>
-                                    <p
-                                        class="text-gray-600 text-xs leading-relaxed mb-3"
-                                    >
-                                        Dashboards inteligentes e análises
-                                        preditivas para decisões estratégicas
-                                        certeiras
-                                    </p>
-                                </div>
-
-                                <div
-                                    class="bg-gradient-to-r from-blue-50 to-orange-50 rounded-xl p-4 group-hover:from-blue-100 group-hover:to-orange-100 transition-all duration-500 mb-2 border border-blue-100/50"
-                                >
-                                    <div
-                                        class="flex items-center justify-between"
-                                    >
-                                        <div>
-                                            <div
-                                                class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-orange-600"
-                                            >
-                                                3x
-                                            </div>
-                                            <div
-                                                class="text-xs text-slate-600 font-semibold"
-                                            >
-                                                velocidade nas decisões
-                                            </div>
-                                        </div>
-                                        <div
-                                            class="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md group-hover:scale-110 transition-all duration-300"
-                                        >
-                                            <svg
-                                                class="w-4 h-4 text-blue-500"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                viewBox="0 0 24 24"
-                                            >
-                                                <path
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    stroke-width="2"
-                                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 00-2 2z"
-                                                ></path>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="space-y-0.5 mt-auto">
-                                    <div class="flex items-center space-x-1">
-                                        <svg
-                                            class="w-2 h-2 text-green-500 flex-shrink-0"
-                                            fill="currentColor"
-                                            viewBox="0 0 20 20"
-                                        >
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                                clip-rule="evenodd"
-                                            ></path>
-                                        </svg>
-                                        <span class="text-xs text-gray-600"
-                                            >Dashboards em tempo real</span
-                                        >
-                                    </div>
-                                    <div class="flex items-center space-x-1">
-                                        <svg
-                                            class="w-2 h-2 text-green-500 flex-shrink-0"
-                                            fill="currentColor"
-                                            viewBox="0 0 20 20"
-                                        >
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                                clip-rule="evenodd"
-                                            ></path>
-                                        </svg>
-                                        <span class="text-xs text-gray-600"
-                                            >Análise preditiva</span
-                                        >
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Continue with the remaining two benefit cards... -->
-                    <div
-                        class="group relative bg-white/80 backdrop-blur-sm rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover:scale-105 border border-white/50 hover:border-blue-200/50 overflow-hidden"
-                    >
-                        <div class="relative z-10">
-                            <div class="flex items-center justify-between mb-3">
-                                <div
-                                    class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 bg-slate-700"
-                                >
-                                    <svg
-                                        class="w-5 h-5"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            stroke-width="2"
-                                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                                        ></path>
-                                    </svg>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-col h-full">
-                                <div class="flex-grow">
-                                    <h3
-                                        class="text-lg font-bold text-gray-900 mb-1 group-hover:text-orange-500 transition-colors duration-300"
-                                    >
-                                        Experiência do Cliente
-                                    </h3>
-                                    <p
-                                        class="text-gray-600 text-xs leading-relaxed mb-3"
-                                    >
-                                        Jornada otimizada em todos os pontos de
-                                        contato para maximizar satisfação e
-                                        retenção
-                                    </p>
-                                </div>
-
-                                <div
-                                    class="bg-gradient-to-r from-blue-50 to-orange-50 rounded-xl p-4 group-hover:from-blue-100 group-hover:to-orange-100 transition-all duration-500 mb-2 border border-blue-100/50"
-                                >
-                                    <div
-                                        class="flex items-center justify-between"
-                                    >
-                                        <div>
-                                            <div
-                                                class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-orange-600"
-                                            >
-                                                92%
-                                            </div>
-                                            <div
-                                                class="text-xs text-slate-600 font-semibold"
-                                            >
-                                                satisfação do cliente
-                                            </div>
-                                        </div>
-                                        <div
-                                            class="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md group-hover:scale-110 transition-all duration-300"
-                                        >
-                                            <svg
-                                                class="w-4 h-4 text-blue-500"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                viewBox="0 0 24 24"
-                                            >
-                                                <path
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    stroke-width="2"
-                                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 00-2 2z"
-                                                ></path>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="space-y-0.5 mt-auto">
-                                    <div class="flex items-center space-x-1">
-                                        <svg
-                                            class="w-2 h-2 text-green-500 flex-shrink-0"
-                                            fill="currentColor"
-                                            viewBox="0 0 20 20"
-                                        >
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                                clip-rule="evenodd"
-                                            ></path>
-                                        </svg>
-                                        <span class="text-xs text-gray-600"
-                                            >Mapeamento de jornada</span
-                                        >
-                                    </div>
-                                    <div class="flex items-center space-x-1">
-                                        <svg
-                                            class="w-2 h-2 text-green-500 flex-shrink-0"
-                                            fill="currentColor"
-                                            viewBox="0 0 20 20"
-                                        >
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                                clip-rule="evenodd"
-                                            ></path>
-                                        </svg>
-                                        <span class="text-xs text-gray-600"
-                                            >Personalização</span
-                                        >
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div
-                        class="group relative bg-white/80 backdrop-blur-sm rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 hover:scale-105 border border-white/50 hover:border-blue-200/50 overflow-hidden"
-                    >
-                        <div class="relative z-10">
-                            <div class="flex items-center justify-between mb-3">
-                                <div
-                                    class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 bg-blue-600"
-                                >
-                                    <svg
-                                        class="w-5 h-5"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            stroke-width="2"
-                                            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-                                        ></path>
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            stroke-width="2"
-                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                                        ></path>
-                                    </svg>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-col h-full">
-                                <div class="flex-grow">
-                                    <h3
-                                        class="text-lg font-bold text-gray-900 mb-1 group-hover:text-orange-500 transition-colors duration-300"
-                                    >
-                                        Soluções Sob Medida
-                                    </h3>
-                                    <p
-                                        class="text-gray-600 text-xs leading-relaxed mb-3"
-                                    >
-                                        Estratégias personalizadas que se moldam
-                                        à cultura e necessidades únicas da sua
-                                        empresa
-                                    </p>
-                                </div>
-
-                                <div
-                                    class="bg-gradient-to-r from-blue-50 to-orange-50 rounded-xl p-4 group-hover:from-blue-100 group-hover:to-orange-100 transition-all duration-500 mb-2 border border-blue-100/50"
-                                >
-                                    <div
-                                        class="flex items-center justify-between"
-                                    >
-                                        <div>
-                                            <div
-                                                class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-orange-600"
-                                            >
-                                                100%
-                                            </div>
-                                            <div
-                                                class="text-xs text-slate-600 font-semibold"
-                                            >
-                                                customização
-                                            </div>
-                                        </div>
-                                        <div
-                                            class="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md group-hover:scale-110 transition-all duration-300"
-                                        >
-                                            <svg
-                                                class="w-4 h-4 text-blue-500"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                viewBox="0 0 24 24"
-                                            >
-                                                <path
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    stroke-width="2"
-                                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 00-2 2z"
-                                                ></path>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="space-y-0.5 mt-auto">
-                                    <div class="flex items-center space-x-1">
-                                        <svg
-                                            class="w-2 h-2 text-green-500 flex-shrink-0"
-                                            fill="currentColor"
-                                            viewBox="0 0 20 20"
-                                        >
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                                clip-rule="evenodd"
-                                            ></path>
-                                        </svg>
-                                        <span class="text-xs text-gray-600"
-                                            >Análise de DNA empresarial</span
-                                        >
-                                    </div>
-                                    <div class="flex items-center space-x-1">
-                                        <svg
-                                            class="w-2 h-2 text-green-500 flex-shrink-0"
-                                            fill="currentColor"
-                                            viewBox="0 0 20 20"
-                                        >
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                                clip-rule="evenodd"
-                                            ></path>
-                                        </svg>
-                                        <span class="text-xs text-gray-600"
-                                            >Metodologia exclusiva</span
-                                        >
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section class="relative py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
-            <div
-                class="absolute inset-0 bg-gradient-to-br from-gray-900 via-slate-800 to-blue-900"
-            ></div>
-            <div class="absolute inset-0 opacity-20">
-                <div
-                    class="absolute inset-0"
-                    style="
-                        background-image: radial-gradient(
-                            circle at 1px 1px,
-                            rgba(255, 255, 255, 0.15) 1px,
-                            transparent 0
-                        );
-                        background-size: 50px 50px;
-                    "
-                ></div>
-            </div>
-
-            <div class="max-w-6xl mx-auto relative z-10">
-                <div class="text-center mb-12">
-                    <div
-                        class="inline-flex items-center space-x-2 bg-orange-500/10 border border-orange-500/20 rounded-full px-6 py-3 mb-6"
-                    >
-                        <div
-                            class="w-2 h-2 bg-orange-500 rounded-full animate-pulse"
-                        ></div>
-                        <span
-                            class="text-sm font-bold text-orange-500 tracking-wider"
-                            >VAMOS CONVERSAR</span
-                        >
-                    </div>
-                    <h2 class="text-5xl font-semibold mb-4 text-white">
-                        Entre em <span class="text-orange-500">Contato</span>
-                    </h2>
-                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
-                        Preencha o formulário abaixo ou agende uma reunião
-                        diretamente com nossos especialistas
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
-                    <div
-                        class="lg:col-span-2 flex flex-col justify-center lg:justify-end"
-                    >
-                        <div
-                            class="w-full max-w-xs h-auto mx-auto lg:mx-0 lg:ml-auto"
-                        >
-                            <img
-                                src="/gabriel-malaquias.webp"
-                                alt="Consultor RevOps"
-                                class="w-full h-auto object-contain bg-transparent"
-                            />
-                        </div>
-                        <div
-                            class="text-center lg:text-right mt-4 max-w-xs mx-auto lg:mx-0 lg:ml-auto"
-                        >
-                            <p class="text-white font-medium text-lg mb-2">
-                                Transforme seu
-                                <span class="text-orange-500 font-bold"
-                                    >RevOps</span
-                                >
-                                em resultados
-                            </p>
-                            <p class="text-gray-300 text-sm mb-3">
-                                Conecte Marketing, Vendas e CS em uma operação
-                                de alta performance que acelera o crescimento
-                            </p>
-                            <div
-                                class="flex flex-col gap-2 text-xs text-gray-400"
-                            >
-                                <span>✓ Diagnóstico completo gratuito</span>
-                                <span>✓ Resposta em até 2 horas</span>
-                                <span>✓ Consultoria sem amarras</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div
-                        class="lg:col-span-3 bg-white/95 backdrop-blur-lg rounded-2xl p-6 shadow-2xl border border-white/20 hover:shadow-3xl transition-all duration-300"
-                    >
-                        <div class="text-center mb-4">
-                            <div
-                                class="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl mx-auto mb-3 flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform duration-300"
-                            >
-                                <svg
-                                    class="w-6 h-6 text-white"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                                    ></path>
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-bold text-gray-800 mb-1">
-                                Comece Sua Transformação
-                            </h3>
-                            <p class="text-sm text-gray-600">
-                                Conte-nos sobre seu desafio e receba uma
-                                proposta personalizada
-                            </p>
-                        </div>
-
-                        <!-- HubSpot Form will be embedded here via JavaScript -->
-                        <div id="hubspot-form-container">
-                            <div class="animate-pulse">
-                                <div class="h-4 bg-gray-200 rounded mb-4"></div>
-                                <div
-                                    class="h-10 bg-gray-200 rounded mb-4"
-                                ></div>
-                                <div class="h-4 bg-gray-200 rounded mb-4"></div>
-                                <div
-                                    class="h-10 bg-gray-200 rounded mb-4"
-                                ></div>
-                                <div class="h-4 bg-gray-200 rounded mb-4"></div>
-                                <div
-                                    class="h-24 bg-gray-200 rounded mb-4"
-                                ></div>
-                                <div class="h-10 bg-blue-200 rounded"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Testimonials Section -->
-        <section
-            id="depoimentos"
-            class="py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 via-white to-orange-50 relative overflow-hidden"
-        >
-            <div class="absolute inset-0 opacity-5">
-                <div
-                    class="absolute inset-0"
-                    style="
-                        background-image: url(&quot;data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23fd7958' fill-opacity='0.1'%3E%3Ccircle cx='7' cy='7' r='1'/%3E%3Ccircle cx='27' cy='27' r='1'/%3E%3Ccircle cx='47' cy='47' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E&quot;);
-                    "
-                ></div>
-            </div>
-
-            <div class="container mx-auto z-10 relative">
-                <div
-                    class="flex flex-col items-center justify-center max-w-4xl mx-auto text-center"
-                >
-                    <div
-                        class="inline-flex items-center space-x-2 bg-orange-500/10 border border-orange-500/20 rounded-full px-6 py-3 mb-8"
-                    >
-                        <div
-                            class="w-2 h-2 bg-orange-500 rounded-full animate-pulse"
-                        ></div>
-                        <span
-                            class="text-sm font-bold text-orange-500 tracking-wider"
-                            >DEPOIMENTOS</span
-                        >
-                    </div>
-
-                    <h2
-                        class="text-5xl font-semibold tracking-tight mb-4 text-gray-900"
-                    >
-                        O que dizem sobre nossos
-                        <span class="text-orange-500">consultores</span>
-                    </h2>
-                    <p class="text-lg text-gray-600 mb-8 max-w-3xl">
-                        Conheça a expertise e qualidade dos nossos profissionais
-                        através da visão de quem trabalhou com eles
-                    </p>
-                </div>
-
-                <div
-                    class="flex justify-center gap-4 mt-8 max-h-96 overflow-hidden"
-                >
-                    <div
-                        class="flex flex-col gap-4 animate-scroll-up"
-                        style="animation-duration: 15s"
-                    >
-                        <div
-                            class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 max-w-sm"
-                        >
-                            <div class="flex items-center mb-4">
-                                <img
-                                    src="/tiago-ramos.jpg"
-                                    alt="Tiago Ramos"
-                                    class="w-12 h-12 rounded-full object-cover mr-4"
-                                    onerror="this.src='https://via.placeholder.com/48/fd7958/white?text=TR'"
-                                />
-                                <div>
-                                    <div class="font-semibold text-gray-900">
-                                        Tiago Ramos
-                                    </div>
-                                    <div class="text-sm text-gray-600">
-                                        Diretor de Planejamento Comercial
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-700 text-sm leading-relaxed">
-                                "Uma das características mais marcantes do Gean
-                                é sua curiosidade e atenção aos detalhes. Ele
-                                tem a capacidade de mapear e compreender
-                                profundamente os processos."
-                            </p>
-                        </div>
-
-                        <div
-                            class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 max-w-sm"
-                        >
-                            <div class="flex items-center mb-4">
-                                <img
-                                    src="/frederico-marques.jpg"
-                                    alt="Frederico Marques"
-                                    class="w-12 h-12 rounded-full object-cover mr-4"
-                                    onerror="this.src='https://via.placeholder.com/48/fd7958/white?text=FM'"
-                                />
-                                <div>
-                                    <div class="font-semibold text-gray-900">
-                                        Frederico Marques
-                                    </div>
-                                    <div class="text-sm text-gray-600">
-                                        Coordenador Martech
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-700 text-sm leading-relaxed">
-                                "Matheus sem dúvida alguma é um dos
-                                profissionais mais qualificados com quem tenho a
-                                honra de dividir o dia a dia e aprender de todas
-                                as formas."
-                            </p>
-                        </div>
-                    </div>
-
-                    <div
-                        class="hidden md:flex flex-col gap-4 animate-scroll-up"
-                        style="animation-duration: 19s; animation-delay: -5s"
-                    >
-                        <div
-                            class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 max-w-sm"
-                        >
-                            <div class="flex items-center mb-4">
-                                <img
-                                    src="/rafael-saveiro.jpg"
-                                    alt="Rafael Saveiro"
-                                    class="w-12 h-12 rounded-full object-cover mr-4"
-                                    onerror="this.src='https://via.placeholder.com/48/fd7958/white?text=RS'"
-                                />
-                                <div>
-                                    <div class="font-semibold text-gray-900">
-                                        Rafael Saveiro
-                                    </div>
-                                    <div class="text-sm text-gray-600">
-                                        CRM Admin, Analista de Dados & MarTech
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-700 text-sm leading-relaxed">
-                                "Trabalhar com Matheus é uma experiência
-                                extraordinária. Seu profissionalismo e
-                                dedicação, aliados à expertise em CRM e
-                                marketing, fazem dele um recurso inestimável."
-                            </p>
-                        </div>
-
-                        <div
-                            class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 max-w-sm"
-                        >
-                            <div class="flex items-center mb-4">
-                                <img
-                                    src="/rocketseat-head.jpg"
-                                    alt="Head da Rocketseat"
-                                    class="w-12 h-12 rounded-full object-cover mr-4"
-                                    onerror="this.src='https://via.placeholder.com/48/fd7958/white?text=HR'"
-                                />
-                                <div>
-                                    <div class="font-semibold text-gray-900">
-                                        Head da Rocketseat
-                                    </div>
-                                    <div class="text-sm text-gray-600">
-                                        Sócia, Head na Rocketseat para Empresas
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-700 text-sm leading-relaxed">
-                                "Foi um prazer trabalhar com ele que sempre foi
-                                muito cuidadoso e habilidoso em fazer as
-                                entregas. Gerou impacto ao construir todos os
-                                nossos painéis mais estratégicos."
-                            </p>
-                        </div>
-                    </div>
-
-                    <div
-                        class="hidden lg:flex flex-col gap-4 animate-scroll-up"
-                        style="animation-duration: 17s; animation-delay: -10s"
-                    >
-                        <div
-                            class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 max-w-sm"
-                        >
-                            <div class="flex items-center mb-4">
-                                <img
-                                    src="/liderry-quintao.jpg"
-                                    alt="Liderry Quintão"
-                                    class="w-12 h-12 rounded-full object-cover mr-4"
-                                    onerror="this.src='https://via.placeholder.com/48/fd7958/white?text=LQ'"
-                                />
-                                <div>
-                                    <div class="font-semibold text-gray-900">
-                                        Liderry Quintão
-                                    </div>
-                                    <div class="text-sm text-gray-600">
-                                        Head of Sales
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-700 text-sm leading-relaxed">
-                                "Gean é um profissional fora da curva. Muita
-                                maturidade e senioridade. Foi responsável por
-                                colocar no eixo a nossa operação de vendas
-                                dentro do HubSpot."
-                            </p>
-                        </div>
-
-                        <div
-                            class="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 max-w-sm"
-                        >
-                            <div class="flex items-center mb-4">
-                                <img
-                                    src="/tatiana-paterno.jpg"
-                                    alt="Tatiana Paterno"
-                                    class="w-12 h-12 rounded-full object-cover mr-4"
-                                    onerror="this.src='https://via.placeholder.com/48/fd7958/white?text=TP'"
-                                />
-                                <div>
-                                    <div class="font-semibold text-gray-900">
-                                        Tatiana Paterno
-                                    </div>
-                                    <div class="text-sm text-gray-600">
-                                        Account Executive
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-700 text-sm leading-relaxed">
-                                "Com um olhar analítico e estratégico, ele
-                                domina processos de CRM. Trabalhar com o Gean é
-                                contar com uma pessoa colaborativa, orientada a
-                                resultados e com mindset de melhoria contínua."
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-6xl mx-auto">
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                    <div class="col-span-1 md:col-span-2">
-                        <div class="flex items-center mb-4">
-                            <span class="text-3xl font-bold leading-none">
-                                <span class="text-white">Hub</span>
-                                <span class="text-orange-500">&</span>
-                                <span class="text-white">Ops</span>
-                            </span>
-                        </div>
-                        <p class="text-gray-300 mb-6 max-w-md">
-                            Transformamos operações de vendas, marketing e
-                            sucesso do cliente em máquinas de crescimento
-                            previsível através de Revenue Operations.
-                        </p>
-                        <div class="flex space-x-4">
-                            <a
-                                href="#"
-                                class="text-gray-400 hover:text-orange-500 transition-colors"
-                            >
-                                <svg
-                                    class="w-6 h-6"
-                                    fill="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
-                                    />
-                                </svg>
-                            </a>
-                            <a
-                                href="#"
-                                class="text-gray-400 hover:text-orange-500 transition-colors"
-                            >
-                                <svg
-                                    class="w-6 h-6"
-                                    fill="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                                    />
-                                </svg>
-                            </a>
-                            <a
-                                href="#"
-                                class="text-gray-400 hover:text-orange-500 transition-colors"
-                            >
-                                <svg
-                                    class="w-6 h-6"
-                                    fill="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
-                                    />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h3 class="text-lg font-semibold mb-4">Serviços</h3>
-                        <ul class="space-y-2">
-                            <li>
-                                <a
-                                    href="#"
-                                    class="text-gray-300 hover:text-orange-500 transition-colors"
-                                    >Educação Corporativa</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="#"
-                                    class="text-gray-300 hover:text-orange-500 transition-colors"
-                                    >Implementação de CRM</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="#"
-                                    class="text-gray-300 hover:text-orange-500 transition-colors"
-                                    >Automações</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="#"
-                                    class="text-gray-300 hover:text-orange-500 transition-colors"
-                                    >IA-Drive</a
-                                >
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-lg font-semibold mb-4">Contato</h3>
-                        <ul class="space-y-2 text-gray-300">
-                            <li>contato@hubops.com.br</li>
-                            <li>+55 11 99999-9999</li>
-                            <li>São Paulo, SP</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="border-t border-gray-700 mt-8 pt-8 text-center">
-                    <p class="text-gray-400">
-                        © 2024 Hub&Ops. Todos os direitos reservados.
-                    </p>
-                </div>
-            </div>
-        </footer>
-
-        <!-- WhatsApp Float Button -->
-        <div class="whatsapp-float" onclick="openWhatsApp()">
-            <svg width="30" height="30" fill="white" viewBox="0 0 24 24">
-                <path
-                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.516"
-                />
-            </svg>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gean Malaquias | Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f0f;
+    --surface:#121918;
+    --surface-2:#18201f;
+    --line:#223130;
+    --line-soft:#1a2322;
+    --ink:#edf4f1;
+    --muted:#92a8a2;
+    --muted-2:#5c706b;
+    --accent:#dba44a;
+    --accent-dim:#9c783f;
+    --accent2:#5bb39f;
+    --sans:'Inter',system-ui,-apple-system,"Segoe UI",sans-serif;
+    --display:'Space Grotesk',var(--sans);
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:15px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  a{color:var(--accent2)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  h1,h2,h3{font-family:var(--display)}
+
+  .hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
+  .hero-id{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+  .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center top;border:1px solid var(--line)}
+  .hero-name{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--ink)}
+  .hero-role{color:var(--accent2);font-size:.9rem;margin-top:2px}
+  .hero-title{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.18;letter-spacing:-.01em;max-width:16ch}
+  .hero-desc{color:var(--muted);max-width:52ch;margin-top:20px;font-size:1rem}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .btn-primary{background:var(--accent);color:#1a1405;font-weight:600;padding:10px 20px;border-radius:7px;text-decoration:none;font-size:.92rem}
+  .btn-primary:hover{background:#e8b45f}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);padding:10px 18px;border-radius:7px;text-decoration:none;font-size:.9rem}
+  .btn-ghost:hover{border-color:var(--accent2);color:var(--accent2)}
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .panel-row{display:flex;align-items:baseline;gap:16px;padding:16px 18px;border-bottom:1px solid var(--line-soft)}
+  .panel-row:last-child{border-bottom:none}
+  .panel-num{font-family:var(--mono);font-weight:600;font-size:1.3rem;color:var(--accent);min-width:4.4em;flex:none}
+  .panel-label{color:var(--muted);font-size:.85rem;line-height:1.45}
+
+  section{padding:56px 0}
+  h2{font-family:var(--display);font-weight:600;font-size:1.25rem;margin-bottom:28px;color:var(--ink)}
+
+  #experiencia .timeline{position:relative;border-left:1px solid var(--line);margin-left:6px}
+  #experiencia .entry{position:relative;padding:0 0 32px 28px}
+  #experiencia .entry:last-child{padding-bottom:0}
+  #experiencia .entry::before{content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--muted-2)}
+  #experiencia .entry:first-child::before{background:var(--accent);box-shadow:0 0 0 3px rgba(219,164,74,.18)}
+  #experiencia h3{font-size:1.02rem;font-weight:600;margin-bottom:4px}
+  #experiencia .meta{color:var(--muted-2);font-size:.85rem;margin-bottom:10px}
+  #experiencia .role-lead{color:var(--muted);font-size:.92rem;margin-bottom:10px;max-width:68ch}
+  #experiencia ul{padding-left:18px;color:var(--muted);font-size:.92rem;display:flex;flex-direction:column;gap:7px}
+  #experiencia li::marker{color:var(--accent2)}
+  #experiencia li strong{color:var(--ink);font-weight:600}
+
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding:36px 0;border-top:1px solid var(--line-soft)}
+  .feature:first-of-type{border-top:none;padding-top:0}
+  .feature-media{order:1}
+  .feature-text{order:2}
+  .feature:nth-of-type(even) .feature-media{order:2}
+  .feature:nth-of-type(even) .feature-text{order:1}
+  .feature h3{font-size:1.05rem;font-weight:600;margin-bottom:10px}
+  .feature p{color:var(--muted);font-size:.92rem;margin-bottom:10px}
+  .feature .goal-label{color:var(--accent2);font-size:.78rem;font-weight:600;margin-top:12px;margin-bottom:4px}
+  .feature-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .feature-tags .tag{font-size:.74rem;padding:4px 10px;border-radius:5px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+
+  .media-frame{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .carousel{position:relative}
+  .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+  .slides::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;aspect-ratio:16/10;scroll-snap-align:start;display:block}
+  .slide img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:none;background:rgba(10,13,13,.65);color:#fff;font-size:19px;line-height:1;cursor:pointer;opacity:.85}
+  .nav:hover{opacity:1}
+  .prev{left:8px}.next{right:8px}
+  .dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px}
+  .dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer}
+  .dots span.on{background:var(--accent)}
+
+  .icon-tile{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+  .icon-tile svg{width:30%;height:30%;color:var(--accent2)}
+
+  .credential-group{margin-bottom:30px}
+  .credential-group-title{font-family:var(--sans);font-weight:600;font-size:.82rem;color:var(--muted-2);margin-bottom:10px}
+  .credential-list{display:flex;flex-direction:column}
+  .credential-row{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line-soft)}
+  .credential-group .credential-list .credential-row:first-child{border-top:none}
+  .credential-thumb{flex:none;width:46px;height:46px;border-radius:6px;overflow:hidden;background:#fff;border:1px solid var(--line);display:block}
+  .credential-thumb img{width:100%;height:100%;object-fit:cover}
+  .credential-main{flex:1;min-width:0}
+  .credential-title{font-size:.92rem;font-weight:500;color:var(--ink)}
+  .credential-meta{font-size:.82rem;color:var(--muted-2);margin-top:2px}
+  .credential-more{margin-top:4px}
+  .credential-more summary{cursor:pointer;color:var(--muted);font-size:.85rem;padding:8px 0;list-style:none}
+  .credential-more summary::-webkit-details-marker{display:none}
+  .credential-more summary::before{content:"+ ";color:var(--accent2)}
+  .credential-more[open] summary::before{content:"\2013 "}
+
+  .stack-row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line-soft)}
+  .stack-row:first-child{border-top:none}
+  .stack-row strong{min-width:130px;color:var(--accent2);font-size:.88rem;font-weight:600}
+  .stack-row .tag{font-size:.78rem;padding:4px 10px;border-radius:5px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+
+  footer{padding:32px 0 48px;color:var(--muted-2);font-size:.85rem;border-top:1px solid var(--line)}
+
+  @media (max-width:760px){
+    .hero-grid{grid-template-columns:1fr}
+    .feature{grid-template-columns:1fr}
+    .feature-media,.feature-text,.feature:nth-of-type(even) .feature-media,.feature:nth-of-type(even) .feature-text{order:initial}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div class="hero-main">
+      <div class="hero-id">
+        <img class="avatar" alt="Gean Malaquias" src="img/avatar.jpg">
+        <div>
+          <p class="hero-name">Gean Malaquias</p>
+          <p class="hero-role">RevOps &amp; Growth Sênior</p>
         </div>
+      </div>
+      <h1 class="hero-title">Transformo dados comerciais em decisões e automações</h1>
+      <p class="hero-desc">Painéis, relatórios com IA, alertas e sistemas para times de vendas — construídos para reduzir trabalho manual e aumentar a previsibilidade da receita.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#destaques">Ver projetos</a>
+        <a class="btn-ghost" href="mailto:gean.malaquias@gmail.com">gean.malaquias@gmail.com</a>
+        <a class="btn-ghost" href="https://www.linkedin.com/in/geanmalaquias/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="panel" aria-label="Resultados recentes">
+      <div class="panel-row"><span class="panel-num">89</span><span class="panel-label">vendas em 2 meses · processo de Self-Checkout</span></div>
+      <div class="panel-row"><span class="panel-num">R$837k</span><span class="panel-label">faturados, pico de R$229k em uma semana</span></div>
+      <div class="panel-row"><span class="panel-num">158%</span><span class="panel-label">da meta no 1º mês · ramp-up comercial</span></div>
+      <div class="panel-row"><span class="panel-num">R$70k</span><span class="panel-label">em saving gerado por 18 automações com IA</span></div>
+    </div>
+  </div>
+</header>
 
-        <!-- Calendar Modal -->
-        <div
-            id="calendar-modal"
-            class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center"
-        >
-            <div
-                class="bg-white rounded-2xl max-w-4xl w-[95vw] h-[90vh] overflow-hidden"
-            >
-                <div
-                    class="p-6 border-b border-gray-200 flex items-center justify-between"
-                >
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center"
-                        >
-                            <svg
-                                class="w-5 h-5 text-white"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <rect
-                                    x="3"
-                                    y="4"
-                                    width="18"
-                                    height="18"
-                                    rx="2"
-                                    ry="2"
-                                ></rect>
-                                <line x1="16" y1="2" x2="16" y2="6"></line>
-                                <line x1="8" y1="2" x2="8" y2="6"></line>
-                                <line x1="3" y1="10" x2="21" y2="10"></line>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold text-gray-800">
-                                Agendar Reunião
-                            </h3>
-                            <p class="text-sm text-gray-600">
-                                Escolha o melhor horário para conversarmos
-                            </p>
-                        </div>
-                    </div>
-                    <button
-                        onclick="closeCalendarModal()"
-                        class="h-8 w-8 hover:bg-gray-100 rounded-full flex items-center justify-center"
-                    >
-                        <svg
-                            class="h-4 w-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <line x1="18" y1="6" x2="6" y2="18"></line>
-                            <line x1="6" y1="6" x2="18" y2="18"></line>
-                        </svg>
-                    </button>
-                </div>
-                <div class="p-0 h-full">
-                    <iframe
-                        src="https://meetings.hubspot.com/gmalaquias?uuid=827b18de-3b4e-4f2b-9157-5960933c5f6e"
-                        width="100%"
-                        height="100%"
-                        style="border: none; min-height: 600px"
-                        title="Agendar Consultoria Gratuita"
-                        loading="eager"
-                    >
-                    </iframe>
-                </div>
-            </div>
+<section class="wrap" id="experiencia">
+  <h2>Experiência profissional</h2>
+  <div class="timeline">
+
+    <article class="entry">
+      <h3>Analista Sênior de Inteligência Comercial e Growth</h3>
+      <p class="meta">Gocase Brasil · janeiro de 2026 – presente · São Paulo, Brasil</p>
+      <p class="role-lead">Atuação em Inteligência Comercial e Revenue Operations, com responsabilidade pela estruturação e evolução de processos, dados e estratégias que conectam Marketing, Vendas e Customer Success à geração e previsibilidade de receita.</p>
+      <ul>
+        <li>Estruturação e gestão de indicadores de pipeline, forecast, performance e receita, transformando dados comerciais em análises e direcionamentos para tomada de decisão da liderança.</li>
+        <li>Desenvolvimento de estratégias de Growth e Go-to-Market, conectando geração de demanda, aquisição, outbound, inbound, Key Accounts e evolução da jornada comercial.</li>
+        <li>Estruturei e unifiquei o processo de Self-Checkout para empresas, gerando <strong>89 vendas e R$ 837 mil</strong> faturados em dois meses, com pico de R$ 229 mil em uma única semana.</li>
+        <li>Estruturação e evolução de processos comerciais e do ecossistema de CRM, garantindo qualidade dos dados, visibilidade da operação e maior previsibilidade do pipeline.</li>
+        <li>Desenvolvimento de automações, integrações e soluções com Inteligência Artificial para otimizar processos — incluindo a reestruturação completa do CRM em <strong>4 dias</strong> com apoio de um agente de IA e mais de <strong>R$ 70 mil</strong> em saving gerado por 18 projetos de IA e automação.</li>
+        <li>Desenvolvimento e gestão de programas de Sales Enablement, incluindo ramp-up de novos profissionais e treinamentos contínuos — o programa elevou os novos vendedores a <strong>158% da meta</strong> já no primeiro mês.</li>
+        <li>Condução de análises e projetos de melhoria contínua, identificando gargalos, riscos e oportunidades ao longo da operação comercial e traduzindo dados em ações práticas.</li>
+        <li>Interface estratégica entre áreas e parceiros, alinhando Marketing, Vendas, Customer Success e demais stakeholders em torno de prioridades comerciais, metas e resultados.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <h3>Consultor RevOps</h3>
+      <p class="meta">HUB&amp;OPS · janeiro de 2024 – dezembro de 2025 (2 anos)</p>
+      <p class="role-lead">Consultoria para clientes de diferentes segmentos: organizações do setor social, clínicas médicas e odontológicas e empresas de arquitetura, apoiando a estruturação e maturação das operações comerciais.</p>
+      <ul>
+        <li>Estruturei e governei CRMs, permitindo que os clientes tivessem maior visibilidade do funil, histórico de relacionamento centralizado e mais controle sobre o ciclo de vendas e pós-venda.</li>
+        <li>Reestruturei pipelines de vendas e Customer Success, além de regras de comunicação e handoffs entre áreas, reduzindo ruídos operacionais e aumentando a fluidez das oportunidades ao longo do funil.</li>
+        <li>Desenvolvi e apliquei treinamentos, playbooks e materiais de apoio, com maior padronização das abordagens comerciais e consistência na execução.</li>
+        <li>Mapeei e redesenhei processos internos, eliminando gargalos e retrabalho, o que resultou em operações mais eficientes e times menos dependentes de controles manuais.</li>
+        <li>Implementei ferramentas de sales engagement, facilitando o acompanhamento de leads e clientes e aumentando a frequência e a qualidade dos contatos comerciais.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <h3>Consultor de vendas</h3>
+      <p class="meta">HUB&amp;OPS · maio de 2023 – janeiro de 2024 (9 meses)</p>
+      <ul>
+        <li>Criei fluxos e automações para qualificação, follow-ups e avanço de oportunidades, reduzindo tarefas operacionais repetitivas e melhorando a experiência do lead e do cliente durante o processo de compra.</li>
+        <li>Organizei e padronizei bases de dados no CRM, garantindo informações mais confiáveis, rastreáveis e prontas para análise.</li>
+        <li>Desenvolvi estratégias de vendas e abordagem corporativa B2B alinhadas aos objetivos de cada cliente, contribuindo para operações mais previsíveis e decisões menos dependentes de intuição.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <h3>Revenue Operations Sr</h3>
+      <p class="meta">Academia Lendár[IA] · abril de 2025 – outubro de 2025 (7 meses)</p>
+      <ul>
+        <li>Desenvolvi dashboards e painéis de controle para acompanhamento de métricas como win-rate, SLA, OTE, tempo médio por etapa, desempenho individual e oportunidades geradas.</li>
+        <li>Padronizei e governei a base de dados por meio de automações de limpeza e formatação de telefone e e-mail, eliminação de registros duplicados e consolidação de campos redundantes.</li>
+        <li>Estruturei e otimizei workflows de qualificação e pontuação de leads (lead scoring), segmentação de base e geração de listas inteligentes, priorizando leads com maior aderência ao ICP.</li>
+        <li>Liderei treinamentos e onboardings para o uso padronizado do HubSpot, centralizando documentações, guias e boas práticas na Central HubSpot (Notion).</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <h3>Sales Operations e Revenue Operations</h3>
+      <p class="meta">Rocketseat · março de 2024 – abril de 2025 (1 ano 2 meses)</p>
+      <ul>
+        <li>Estruturei e administrei o CRM HubSpot, integrando vendas, marketing, pós-venda, financeiro e RH, trazendo mais visibilidade do ciclo do cliente e reduzindo retrabalho entre áreas.</li>
+        <li>Desenvolvi e executei estratégias de vendas e marketing B2B para geração e qualificação de leads, direcionando esforços para oportunidades mais aderentes ao ICP.</li>
+        <li>Criei playbooks de vendas, campanhas comerciais e cadências, padronizando a execução comercial.</li>
+        <li>Estruturei análises de performance e dashboards, acompanhando métricas como conversão, origem de tráfego, SLA e desempenho por etapa.</li>
+        <li>Planejei e executei campanhas de marketing digital com rastreamento via UTM, facilitando a leitura de resultados e os ajustes para melhorar a conversão.</li>
+        <li>Organizei processos de pós-venda, renovação e retenção, trazendo mais previsibilidade para a receita recorrente.</li>
+        <li>Modelei processos e fluxos de trabalho em BPMN, incluindo a esteira de pós-venda, melhorando a experiência do cliente e a eficiência operacional.</li>
+        <li>Conduzi reuniões estratégicas com vendas e marketing, garantindo alinhamento de metas, prioridades e execução.</li>
+        <li>Defini ICP, buyer personas e público-alvo, concentrando esforços em contas com maior potencial de retenção e expansão.</li>
+        <li>Estruturei estratégias de expansão (upsell e cross-sell) e um modelo de health score, permitindo atuação preventiva sobre riscos de churn.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <h3>Sales Operations</h3>
+      <p class="meta">Minha Biblioteca · dezembro de 2022 – março de 2024 (1 ano 4 meses) · São Paulo, Brasil</p>
+      <ul>
+        <li>Gestão e atualização do CRM: implementação e gerenciamento de automações e pipelines de vendas, visando otimizar o processo de vendas e garantir uma gestão eficaz de leads.</li>
+        <li>Desenvolvimento de materiais de apoio e treinamento para a equipe de vendas, garantindo as ferramentas necessárias para o sucesso.</li>
+        <li>Criação de dashboards e painéis em Excel e Power BI para monitoramento de performance e tomada de decisão estratégica.</li>
+        <li>Análise de market share e relatórios de engajamento de leads e conversões para otimizar as estratégias de marketing e vendas.</li>
+        <li>Relatórios das metas alcançadas e acompanhamento diário dos contratos em andamento, garantindo o cumprimento dos objetivos.</li>
+        <li>Análise de oportunidades de Growth, identificando e explorando oportunidades de upselling para aumentar a receita.</li>
+        <li>Suporte nos processos de Customer Success (CS) e mapeamento de processos para melhorar a jornada do cliente.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <h3>Assistente comercial</h3>
+      <p class="meta">Minha Biblioteca · outubro de 2022 – dezembro de 2022 (3 meses)</p>
+    </article>
+
+    <article class="entry">
+      <h3>Trainee Sales Operations</h3>
+      <p class="meta">Black Box · janeiro de 2021 – outubro de 2022 (1 ano 10 meses) · Barueri, São Paulo, Brasil</p>
+      <ul>
+        <li>Análise do perfil e comportamento dos novos clientes para otimizar estratégias de vendas e marketing.</li>
+        <li>Elaboração e envio de relatórios sobre dados contratuais, garantindo o acompanhamento adequado dos processos.</li>
+        <li>Desenvolvimento de dashboards para monitoramento de indicadores de vendas e performance da equipe.</li>
+        <li>Implementação e gerenciamento do Salesforce, ajustando-o às necessidades de vendas e à integração com outras áreas.</li>
+        <li>Condução de treinamentos contínuos com a equipe de vendas para alinhar estratégias e maximizar a performance.</li>
+        <li>Processamento e análise de dados de vendas e financeiros, gerando insights para a otimização de resultados.</li>
+        <li>Acompanhamento das metas de vendas, controle de desempenho e elaboração de relatórios de resultados.</li>
+        <li>Gerenciamento de projetos na plataforma Protheus/TOTVS, assegurando processos eficientes e bem monitorados.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <h3>Assistente administrativo</h3>
+      <p class="meta">Tribunal de Justiça de São Paulo · janeiro de 2019 – dezembro de 2019 (1 ano) · São Paulo, Brasil</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="wrap" id="destaques">
+  <h2>Projetos em destaque</h2>
+
+  <article class="feature">
+    <div class="feature-media">
+      <div class="media-frame">
+        <div class="carousel"><div class="slides"><a class="slide" href="img/gomind-agentes.jpg" target="_blank"><img src="img/gomind-agentes.jpg" alt="Personas dos agentes de IA" loading="lazy"></a><a class="slide" href="img/gomind-atendimento.jpg" target="_blank"><img src="img/gomind-atendimento.jpg" alt="Atendimento com handoff ao vendedor" loading="lazy"></a><a class="slide" href="img/gomind-prospeccao.jpg" target="_blank"><img src="img/gomind-prospeccao.jpg" alt="Construtor de cadências no LinkedIn" loading="lazy"></a><a class="slide" href="img/gomind-dados.jpg" target="_blank"><img src="img/gomind-dados.jpg" alt="Painel de inteligência dos agentes" loading="lazy"></a></div><button class="nav prev" aria-label="Anterior">&#8249;</button><button class="nav next" aria-label="Próxima">&#8250;</button><div class="dots"><span></span><span></span><span></span><span></span></div></div>
+      </div>
+    </div>
+    <div class="feature-text">
+      <h3>GoMind: time de SDRs de IA</h3>
+      <p>Plataforma com agentes de IA que atendem e qualificam leads no Instagram e prospectam no LinkedIn. Cada agente tem persona, público e alçada próprios: corporativo, revenda, curiosos e parcerias, e desenvolvimento de novos negócios.</p>
+      <p>A IA faz as perguntas de qualificação, classifica fit e intenção e faz o handoff para o vendedor com os dados já registrados no HubSpot. Inclui um construtor visual de cadências no LinkedIn e um painel com leads trabalhados, taxa de encaminhamento, tempo de resposta e tempo economizado.</p>
+      <p class="goal-label">Objetivo</p>
+      <p>Automatizar o primeiro atendimento e a prospecção, entregando ao vendedor leads já qualificados.</p>
+      <div class="feature-tags"><span class="tag">Agentes de IA</span><span class="tag">Instagram</span><span class="tag">LinkedIn</span><span class="tag">HubSpot</span><span class="tag">Cadências</span></div>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="feature-media">
+      <div class="media-frame">
+        <div class="carousel"><div class="slides"><a class="slide" href="img/rampup-jornada.jpg" target="_blank"><img src="img/rampup-jornada.jpg" alt="Jornada de onboarding de 90 dias" loading="lazy"></a><a class="slide" href="img/rampup-trilhas.jpg" target="_blank"><img src="img/rampup-trilhas.jpg" alt="Trilhas de desenvolvimento" loading="lazy"></a><a class="slide" href="img/rampup-onboarding.jpg" target="_blank"><img src="img/rampup-onboarding.jpg" alt="Trilha de onboarding" loading="lazy"></a></div><button class="nav prev" aria-label="Anterior">&#8249;</button><button class="nav next" aria-label="Próxima">&#8250;</button><div class="dots"><span></span><span></span><span></span></div></div>
+      </div>
+    </div>
+    <div class="feature-text">
+      <h3>Programa de treinamento contínuo do time comercial</h3>
+      <p>Desenvolvi o programa de treinamento e ramp-up para novos vendedores, com trilhas de capacitação que mostram toda a jornada dos primeiros 90 dias. O acompanhamento é segmentado por pilares: metas, performance comercial, comportamentos, processos e competências.</p>
+      <p>Criei também um processo de melhoria contínua, em que os treinamentos são definidos a partir das necessidades do time como um todo e aplicados pelo menos duas vezes por mês. Desenvolvi mais de 10 trilhas com quiz e avaliação com IA. Fui responsável por todo o escopo do projeto.</p>
+      <p class="goal-label">Objetivo</p>
+      <p>Centralizar a informação comercial e acelerar a integração de novos vendedores.</p>
+      <div class="feature-tags"><span class="tag">Ramp-up 30/60/90</span><span class="tag">Trilhas de capacitação</span><span class="tag">Quiz</span><span class="tag">Avaliação com IA</span></div>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="feature-media">
+      <div class="media-frame icon-tile">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 48a22 22 0 1 1 44 0"/><path d="M32 48 44 26"/><circle cx="32" cy="48" r="2.4" fill="currentColor" stroke="none"/><path d="M10 48h4M50 48h4M16 29l3 3M48 29l-3 3"/></svg>
+      </div>
+    </div>
+    <div class="feature-text">
+      <h3>Cockpit de gestão comercial</h3>
+      <p>Painel que reúne 13 consultas do Metabase e do HubSpot em uma única tela, com ritmo, faturamento, margem, carteira, 1:1 e gestão de funil.</p>
+      <p class="goal-label">Problema</p>
+      <p>Acompanhar a operação exigia consultas separadas em várias ferramentas.</p>
+      <div class="feature-tags"><span class="tag">Metabase</span><span class="tag">HubSpot</span><span class="tag">BI</span></div>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="feature-media">
+      <div class="media-frame icon-tile">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="16" width="48" height="34" rx="3"/><path d="M8 19l24 17 24-17"/><path d="M38 40h10M38 45h6"/></svg>
+      </div>
+    </div>
+    <div class="feature-text">
+      <h3>Agente de gestão comercial</h3>
+      <p>Resumo diário por e-mail com mídia paga, performance do time, pipeline e forecast.</p>
+      <p class="goal-label">Problema</p>
+      <p>O gestor dependia de montar o acompanhamento manualmente todos os dias.</p>
+      <div class="feature-tags"><span class="tag">HubSpot</span><span class="tag">Metabase</span><span class="tag">IA</span></div>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="feature-media">
+      <div class="media-frame icon-tile">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10a14 14 0 0 1 14 14v8l5 9H13l5-9v-8a14 14 0 0 1 14-14z"/><path d="M27 45a5 5 0 0 0 10 0"/><circle cx="46" cy="16" r="4" fill="currentColor" stroke="none"/></svg>
+      </div>
+    </div>
+    <div class="feature-text">
+      <h3>Alerta de oportunidades atrasadas</h3>
+      <p>Mensagem diária a cada vendedor com as oportunidades ativas cuja data de fechamento já venceu.</p>
+      <p class="goal-label">Problema</p>
+      <p>Negócios com prazo vencido passavam despercebidos no pipeline.</p>
+      <div class="feature-tags"><span class="tag">HubSpot</span><span class="tag">Google Chat</span><span class="tag">n8n</span></div>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="feature-media">
+      <div class="media-frame icon-tile">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22l4-10h36l4 10"/><path d="M10 22v26a3 3 0 0 0 3 3h38a3 3 0 0 0 3-3V22"/><path d="M10 22a7 7 0 0 0 14 0 7 7 0 0 0 14 0 7 7 0 0 0 14 0"/></svg>
+      </div>
+    </div>
+    <div class="feature-text">
+      <h3>Plataforma de revenda B2B</h3>
+      <p>Catálogo, carrinho, pedidos e chat para lojistas, com estoque via Metabase e controle pelo painel admin.</p>
+      <p class="goal-label">Problema</p>
+      <p>Pedidos de revenda eram feitos fora de um canal próprio.</p>
+      <div class="feature-tags"><span class="tag">Apps</span><span class="tag">Metabase</span><span class="tag">Admin</span></div>
+    </div>
+  </article>
+
+  <p style="color:var(--muted);margin-top:8px;font-size:.92rem">Também construí outros 18 apps e automações. Veja o histórico completo no <a href="https://www.linkedin.com/in/geanmalaquias/">LinkedIn</a>.</p>
+</section>
+
+<section class="wrap" id="formacao">
+  <h2>Formação e certificações</h2>
+
+  <div class="credential-group">
+    <p class="credential-group-title">Pós-graduação</p>
+    <div class="credential-list">
+      <div class="credential-row">
+        <div class="credential-main">
+          <p class="credential-title">MBA em Tecnologia para Negócios: AI, Data Science e Big Data</p>
+          <p class="credential-meta">PUC-RS · concluído em jul/2026</p>
         </div>
+      </div>
+      <div class="credential-row">
+        <a class="credential-thumb" href="img/cert-mba-inteligencia-mercado.jpg" target="_blank"><img src="img/cert-mba-inteligencia-mercado.jpg" alt="Certificado MBA Inteligência de Mercado" loading="lazy"></a>
+        <div class="credential-main">
+          <p class="credential-title">MBA em Inteligência de Mercado</p>
+          <p class="credential-meta">Anhanguera Educacional · 360h · jul/2025</p>
+        </div>
+      </div>
+      <div class="credential-row">
+        <a class="credential-thumb" href="img/cert-mba-gestao-estrategica.jpg" target="_blank"><img src="img/cert-mba-gestao-estrategica.jpg" alt="Certificado MBA Gestão Estratégica" loading="lazy"></a>
+        <div class="credential-main">
+          <p class="credential-title">MBA em Gestão Estratégica de Negócios</p>
+          <p class="credential-meta">Anhanguera Educacional · 360h · jan/2025</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        <!-- Custom JavaScript -->
-        <script>
-            // Navigation scroll effect
-            window.addEventListener("scroll", function () {
-                const nav = document.getElementById("navigation");
-                const logoHub = document.getElementById("logo-hub");
-                const logoOps = document.getElementById("logo-ops");
-                const navLinks = document.querySelectorAll(".nav-link");
+  <div class="credential-group">
+    <p class="credential-group-title">Graduação</p>
+    <div class="credential-list">
+      <div class="credential-row">
+        <a class="credential-thumb" href="img/diploma-gestao-comercial.jpg" target="_blank"><img src="img/diploma-gestao-comercial.jpg" alt="Diploma Tecnólogo Gestão Comercial" loading="lazy"></a>
+        <div class="credential-main">
+          <p class="credential-title">Tecnólogo em Gestão Comercial</p>
+          <p class="credential-meta">Universidade São Judas Tadeu · diploma · jun/2024</p>
+        </div>
+      </div>
+      <div class="credential-row">
+        <a class="credential-thumb" href="img/diploma-gestao-financeira.jpg" target="_blank"><img src="img/diploma-gestao-financeira.jpg" alt="Diploma Tecnólogo Gestão Financeira" loading="lazy"></a>
+        <div class="credential-main">
+          <p class="credential-title">Tecnólogo em Gestão Financeira</p>
+          <p class="credential-meta">Universidade Cidade de São Paulo (UNICID) · diploma · 2022 – dez/2023</p>
+        </div>
+      </div>
+      <div class="credential-row">
+        <div class="credential-main">
+          <p class="credential-title">Curso Superior de Tecnologia (CST) em Gestão Comercial</p>
+          <p class="credential-meta">Fatec Ipiranga Pastor Eneas Tognini · jan/2022 – mar/2024</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-                if (window.scrollY > 100) {
-                    nav.classList.remove("nav-default");
-                    nav.classList.add("nav-scrolled");
-                    logoHub.className = "text-gray-800";
-                    logoOps.className = "text-gray-800";
-                    navLinks.forEach((link) => {
-                        link.className = link.className.replace(
-                            "text-white/90 hover:text-white hover:bg-white/10",
-                            "text-gray-700 hover:text-orange-500 hover:bg-orange-500/5",
-                        );
-                    });
-                } else {
-                    nav.classList.remove("nav-scrolled");
-                    nav.classList.add("nav-default");
-                    logoHub.className = "text-white";
-                    logoOps.className = "text-white";
-                    navLinks.forEach((link) => {
-                        link.className = link.className.replace(
-                            "text-gray-700 hover:text-orange-500 hover:bg-orange-500/5",
-                            "text-white/90 hover:text-white hover:bg-white/10",
-                        );
-                    });
-                }
-            });
+  <div class="credential-group">
+    <p class="credential-group-title">Certificações ativas</p>
+    <div class="credential-list">
+      <div class="credential-row"><div class="credential-main"><p class="credential-title">Inbound Sales</p><p class="credential-meta">HubSpot Academy · válida até fev/2028</p></div></div>
+      <div class="credential-row"><div class="credential-main"><p class="credential-title">Revenue Operations</p><p class="credential-meta">HubSpot Academy · válida até fev/2027</p></div></div>
+      <div class="credential-row"><div class="credential-main"><p class="credential-title">Sales Enablement</p><p class="credential-meta">HubSpot Academy · válida até abr/2027</p></div></div>
+    </div>
+  </div>
 
-            // Mobile menu
-            const mobileToggle = document.getElementById("mobile-menu-toggle");
-            const mobileMenu = document.getElementById("mobile-menu");
+  <details class="credential-more">
+    <summary>Formação complementar</summary>
+    <div class="credential-list">
+      <div class="credential-row"><div class="credential-main"><p class="credential-title">Ensino Técnico em Administração</p><p class="credential-meta">ETEC - Escola Técnica Estadual de São Paulo · 2018 – 2019</p></div></div>
+      <div class="credential-row"><div class="credential-main"><p class="credential-title">Ensino Médio</p><p class="credential-meta">E.E. Chibata Miyakoshi · 2017 – 2019</p></div></div>
+      <div class="credential-row"><div class="credential-main"><p class="credential-title">Web Design</p><p class="credential-meta">CEDESP São Lucas · 2018</p></div></div>
+      <div class="credential-row"><div class="credential-main"><p class="credential-title">Assistente Administrativo</p><p class="credential-meta">CEDESP São Lucas · 2017</p></div></div>
+    </div>
+  </details>
+</section>
 
-            mobileToggle.addEventListener("click", () => {
-                mobileMenu.classList.toggle("hidden");
-            });
+<section class="wrap" id="stack">
+  <h2>Stack</h2>
+  <div class="stack-row"><strong>CRM e vendas</strong><span class="tag">HubSpot</span><span class="tag">Salesforce</span><span class="tag">Pipedrive</span></div>
+  <div class="stack-row"><strong>Automação</strong><span class="tag">n8n</span><span class="tag">Make</span><span class="tag">Google Apps Script</span></div>
+  <div class="stack-row"><strong>Dados e BI</strong><span class="tag">Metabase</span><span class="tag">Power BI</span><span class="tag">Looker Studio</span><span class="tag">SQL</span></div>
+  <div class="stack-row"><strong>IA</strong><span class="tag">Groq</span><span class="tag">Gemini</span><span class="tag">ChatGPT</span></div>
+</section>
 
-            function closeMobileMenu() {
-                mobileMenu.classList.add("hidden");
-            }
+<footer class="wrap">
+  <p>© Gean Malaquias · Certificações HubSpot Academy: Inbound Sales, Revenue Operations e Sales Enablement</p>
+</footer>
 
-            // Smooth scrolling
-            function scrollToSection(sectionId) {
-                const element = document.getElementById(sectionId);
-                if (element) {
-                    element.scrollIntoView({
-                        behavior: "smooth",
-                        block: "start",
-                    });
-                }
-            }
-
-            // Ecosystem functionality
-            let currentActiveStep = 0;
-
-            const steps = [
-                {
-                    element: document.getElementById("step-0"),
-                    dot: document.getElementById("dot-0"),
-                    color: "green",
-                },
-                {
-                    element: document.getElementById("step-1"),
-                    dot: document.getElementById("dot-1"),
-                    color: "amber",
-                },
-                {
-                    element: document.getElementById("step-2"),
-                    dot: document.getElementById("dot-2"),
-                    color: "purple",
-                },
-            ];
-
-            function updateEcosystemState(index) {
-                steps.forEach((step, i) => {
-                    const isActive = i === index;
-
-                    // Update dots
-                    step.dot.classList.toggle("active", isActive);
-                    step.dot.classList.remove("green", "amber", "purple");
-                    if (isActive) {
-                        step.dot.classList.add(step.color);
-                    }
-
-                    // Update steps
-                    step.element.classList.remove("green", "amber", "purple");
-                    if (isActive) {
-                        step.element.classList.add(step.color);
-                    }
-                });
-            }
-
-            // Add hover events to ecosystem steps
-            steps.forEach((step, index) => {
-                step.element.addEventListener("mouseenter", () => {
-                    updateEcosystemState(index);
-                });
-            });
-
-            // Set initial state
-            updateEcosystemState(0);
-
-            // Calendar modal
-            function openCalendarModal() {
-                document
-                    .getElementById("calendar-modal")
-                    .classList.remove("hidden");
-                document.body.style.overflow = "hidden";
-            }
-
-            function closeCalendarModal() {
-                document
-                    .getElementById("calendar-modal")
-                    .classList.add("hidden");
-                document.body.style.overflow = "auto";
-            }
-
-            // Close modal on backdrop click
-            document
-                .getElementById("calendar-modal")
-                .addEventListener("click", function (e) {
-                    if (e.target === this) {
-                        closeCalendarModal();
-                    }
-                });
-
-            // WhatsApp integration
-            function openWhatsApp() {
-                const message = encodeURIComponent(
-                    "Olá! Gostaria de saber mais sobre os serviços da Hub&Ops.",
-                );
-                window.open(
-                    `https://wa.me/5511999999999?text=${message}`,
-                    "_blank",
-                );
-            }
-
-            // Modal functionality for ecosystem cards
-            function openModal(service) {
-                // This would open a service-specific modal
-                console.log("Opening modal for:", service);
-                alert(
-                    `Funcionalidade de modal para ${service} será implementada em breve!`,
-                );
-            }
-
-            // HubSpot form loading
-            function loadHubSpotForm() {
-                const script = document.createElement("script");
-                script.src = "https://js.hsforms.net/forms/embed/44469139.js";
-                script.defer = true;
-                script.onload = () => {
-                    if (window.hbspt) {
-                        window.hbspt.forms.create({
-                            region: "na1",
-                            portalId: "44469139",
-                            formId: "cf8911b9-b5cc-46a6-9f2d-65da87410708",
-                            target: "#hubspot-form-container",
-                        });
-                    }
-                };
-                document.head.appendChild(script);
-            }
-
-            // Load form when page is ready
-            document.addEventListener("DOMContentLoaded", () => {
-                setTimeout(loadHubSpotForm, 1000);
-            });
-
-            // Add scroll animations
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: "0px 0px -50px 0px",
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("loading");
-                    }
-                });
-            }, observerOptions);
-
-            // Observe elements for animations
-            document.querySelectorAll("section").forEach((section) => {
-                observer.observe(section);
-            });
-
-            // Add CSS for scroll animations
-            const scrollAnimationCSS = `
-            @keyframes scroll-up {
-                0% { transform: translateY(0); }
-                100% { transform: translateY(-50%); }
-            }
-            
-            .animate-scroll-up {
-                animation: scroll-up linear infinite;
-            }
-        `;
-
-            const style = document.createElement("style");
-            style.textContent = scrollAnimationCSS;
-            document.head.appendChild(style);
-        </script>
-
-        <!-- HubSpot Form Styling -->
-        <style>
-            #hubspot-form-container .hs-form {
-                max-width: 100% !important;
-            }
-
-            #hubspot-form-container .hs-form .hs-form-field {
-                margin-bottom: 1rem !important;
-            }
-
-            #hubspot-form-container .hs-form .hs-input,
-            #hubspot-form-container .hs-form select,
-            #hubspot-form-container .hs-form textarea {
-                width: 100% !important;
-                padding: 0.75rem !important;
-                border: 1px solid #d1d5db !important;
-                border-radius: 0.5rem !important;
-                font-size: 1rem !important;
-                transition: border-color 0.2s !important;
-                box-sizing: border-box !important;
-            }
-
-            #hubspot-form-container .hs-form .hs-input:focus,
-            #hubspot-form-container .hs-form select:focus,
-            #hubspot-form-container .hs-form textarea:focus {
-                outline: none !important;
-                border-color: #fd7958 !important;
-                box-shadow: 0 0 0 3px rgba(253, 121, 88, 0.1) !important;
-            }
-
-            #hubspot-form-container .hs-form .hs-button {
-                background: linear-gradient(
-                    to right,
-                    #fd7958,
-                    #e55a3c
-                ) !important;
-                color: white !important;
-                padding: 0.875rem 2rem !important;
-                border: none !important;
-                border-radius: 0.5rem !important;
-                font-weight: 600 !important;
-                cursor: pointer !important;
-                transition: all 0.3s !important;
-                width: 100% !important;
-                font-size: 1rem !important;
-            }
-
-            #hubspot-form-container .hs-form .hs-button:hover {
-                background: linear-gradient(
-                    to right,
-                    #e55a3c,
-                    #d44821
-                ) !important;
-                transform: translateY(-1px) !important;
-                box-shadow: 0 10px 20px rgba(253, 121, 88, 0.3) !important;
-            }
-
-            #hubspot-form-container .hs-form label {
-                display: block !important;
-                margin-bottom: 0.5rem !important;
-                font-weight: 500 !important;
-                color: #374151 !important;
-                font-size: 0.875rem !important;
-            }
-
-            #hubspot-form-container .hs-form .hs-richtext {
-                margin-bottom: 1rem !important;
-            }
-
-            #hubspot-form-container .hs-form .hs-error-msgs {
-                color: #ef4444 !important;
-                font-size: 0.875rem !important;
-                margin-top: 0.25rem !important;
-            }
-        </style>
-    </body>
+<script>
+document.querySelectorAll('.carousel').forEach(function(c){
+  var t=c.querySelector('.slides'),d=[].slice.call(c.querySelectorAll('.dots span')),n=d.length,timer;
+  function idx(){return Math.round(t.scrollLeft/t.clientWidth)}
+  function go(i){t.scrollTo({left:((i+n)%n)*t.clientWidth})}
+  function mark(){var i=idx();d.forEach(function(x,j){x.classList.toggle('on',j===i)})}
+  c.querySelector('.prev').onclick=function(){go(idx()-1)};
+  c.querySelector('.next').onclick=function(){go(idx()+1)};
+  d.forEach(function(x,j){x.onclick=function(){go(j)}});
+  t.addEventListener('scroll',mark);mark();
+  function start(){stop();timer=setInterval(function(){go(idx()+1)},5000)}
+  function stop(){clearInterval(timer)}
+  c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',start);
+  c.addEventListener('touchstart',stop,{passive:true});
+  start();
+});
+</script>
+</body>
 </html>
