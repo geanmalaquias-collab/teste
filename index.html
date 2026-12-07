@@ -138,29 +138,60 @@ h2{font-weight:700;font-size:1.65rem;letter-spacing:-.01em;color:var(--ink)}
 .comp-card p{color:var(--muted);font-size:.88rem}
 @media (max-width:760px){.comp-grid{grid-template-columns:1fr}}
 
-/* ---------- EXPERIÊNCIA ---------- */
-.exp-list{display:flex;flex-direction:column;gap:14px;position:relative}
-.exp-list::before{content:"";position:absolute;top:22px;bottom:22px;left:44px;width:2px;background:var(--cyan-deep);opacity:.4;z-index:0}
-.exp-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;position:relative;z-index:1;transition:transform .2s ease,border-color .2s ease}
-.exp-card:hover{transform:translateX(3px);border-color:var(--line-strong)}
-.exp-card.featured{border-color:var(--cyan-deep);box-shadow:0 1px 2px rgba(0,0,0,.2), 0 18px 40px -16px rgba(63,224,230,.3)}
-.exp-top{display:flex;align-items:flex-start;gap:16px;padding:20px 22px;cursor:pointer;list-style:none}
-.exp-top::-webkit-details-marker{display:none}
-.exp-badge{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(63,224,230,.14);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:1.02rem;border:1px solid rgba(63,224,230,.25)}
-.exp-card.featured .exp-badge{background:var(--cyan);color:#06222a;border-color:transparent}
-.exp-head-text{flex:1;min-width:0}
-.exp-role-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.exp-role{font-size:1.04rem;font-weight:700;color:var(--ink);font-family:var(--display)}
+/* ---------- EXPERIÊNCIA (compacta) ---------- */
 .exp-pill{font-size:.72rem;font-weight:700;color:#06222a;background:var(--cyan);padding:3px 9px;border-radius:99px;letter-spacing:.02em}
-.exp-meta{color:var(--muted-2);font-size:.86rem;margin-top:3px}
-.exp-lead{color:var(--muted);font-size:.92rem;margin-top:10px;max-width:70ch}
-.exp-toggle{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line-strong);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:transform .2s ease;margin-top:4px}
-details[open] .exp-toggle{transform:rotate(45deg)}
-.exp-body{padding:0 22px 22px 82px}
-.exp-body ul{padding-left:18px;color:var(--muted);font-size:.92rem;display:flex;flex-direction:column;gap:9px}
-.exp-body li::marker{color:var(--cyan)}
-.exp-body li strong{color:var(--ink);font-weight:600}
-@media (max-width:620px){.exp-body{padding-left:22px}}
+
+/* featured current role */
+.exp-feature{background:var(--surface);border:1px solid var(--cyan-deep);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.2),0 18px 40px -16px rgba(63,224,230,.28);padding:26px 26px 20px;margin-bottom:22px}
+.exp-feature-head{display:flex;align-items:flex-start;gap:16px}
+.exp-feature-badge{flex:none;width:46px;height:46px;border-radius:12px;background:var(--cyan);color:#06222a;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:1.04rem}
+.exp-feature-role-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.exp-feature-role-row h3{font-size:1.1rem;font-weight:700;font-family:var(--display)}
+.exp-feature-meta{color:var(--muted-2);font-size:.86rem;margin-top:3px}
+.exp-feature-lead{color:var(--muted);font-size:.93rem;margin-top:14px;max-width:72ch}
+.exp-feature-highlights{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.exp-hl{display:flex;align-items:flex-start;gap:9px;color:var(--ink);font-size:.9rem;font-weight:500}
+.exp-hl-dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-top:7px}
+.exp-feature-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.exp-metric{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.exp-metric strong{display:block;font-family:var(--display);font-weight:800;color:var(--cyan);font-size:1.05rem}
+.exp-metric span{display:block;color:var(--muted);font-size:.76rem;margin-top:3px;line-height:1.35}
+@media (max-width:620px){.exp-feature-metrics{grid-template-columns:1fr}}
+.exp-feature-more{margin-top:18px}
+.exp-feature-more summary{cursor:pointer;color:var(--cyan);font-size:.88rem;font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:6px}
+.exp-feature-more summary::-webkit-details-marker{display:none}
+.exp-feature-more summary::after{content:"\2193";transition:transform .2s ease;font-size:.78rem}
+.exp-feature-more[open] summary::after{transform:rotate(180deg)}
+.exp-feature-more[open] summary{margin-bottom:12px}
+.exp-feature-more ul{padding-left:18px;color:var(--muted);font-size:.9rem;display:flex;flex-direction:column;gap:9px}
+.exp-feature-more li::marker{color:var(--cyan)}
+.exp-feature-more li strong{color:var(--ink);font-weight:600}
+
+/* compact timeline for previous roles */
+.exp-compact-list{position:relative;padding-left:26px}
+.exp-compact-list::before{content:"";position:absolute;top:10px;bottom:10px;left:5px;width:2px;background:var(--cyan-deep);opacity:.35}
+.exp-group{position:relative;margin-bottom:10px}
+.exp-group-company{position:relative;font-family:var(--display);font-weight:700;font-size:.82rem;color:var(--cyan);margin-bottom:8px;letter-spacing:.01em}
+.exp-group-company::before{content:"";position:absolute;left:-26px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--cyan)}
+.exp-group .exp-compact{margin-left:14px;border-left:2px solid var(--line)}
+.exp-compact{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;position:relative;transition:border-color .2s ease}
+.exp-compact:hover{border-color:var(--line-strong)}
+.exp-compact.standalone::before{content:"";position:absolute;left:-26px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--cyan-deep)}
+.exp-compact-top{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;list-style:none;flex-wrap:wrap}
+.exp-compact-top::-webkit-details-marker{display:none}
+.exp-compact-role{font-weight:700;color:var(--ink);font-size:.92rem;font-family:var(--display)}
+.exp-compact-company{color:var(--muted-2);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-right:4px}
+.exp-compact-period{color:var(--muted-2);font-size:.8rem;margin-left:auto;padding-left:10px}
+.exp-compact-toggle{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-strong);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:.72rem;transition:transform .2s ease}
+.exp-compact[open] .exp-compact-toggle{transform:rotate(45deg)}
+.exp-compact-lead{color:var(--muted);font-size:.86rem;padding:0 18px 12px;margin-top:-6px}
+.exp-compact-body{padding:0 18px 16px}
+.exp-compact-body ul{padding-left:16px;color:var(--muted);font-size:.86rem;display:flex;flex-direction:column;gap:7px}
+.exp-compact-body li::marker{color:var(--cyan)}
+.exp-static{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative}
+.exp-static.standalone::before{content:"";position:absolute;left:-26px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--cyan-deep)}
+.exp-static .exp-compact-role{font-weight:700}
+@media (max-width:560px){.exp-compact-period{margin-left:0;padding-left:0;flex-basis:100%}}
 
 /* ---------- PROJETOS ---------- */
 .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -373,81 +404,90 @@ details[open] .exp-toggle{transform:rotate(45deg)}
     <p class="section-sub">De operação a estratégia: a evolução de um analista de dados comerciais para um profissional de RevOps e Growth.</p>
   </div>
 
-  <div class="exp-list">
-
-    <details class="exp-card featured reveal" open>
-      <summary class="exp-top">
-        <div class="exp-badge">GC</div>
-        <div class="exp-head-text">
-          <div class="exp-role-row"><span class="exp-role">Analista Sênior de Inteligência Comercial e Growth</span><span class="exp-pill">Atual</span></div>
-          <p class="exp-meta">Gocase Brasil · desde janeiro de 2026 · São Paulo, Brasil</p>
-          <p class="exp-lead">Estruturação e evolução de processos, dados e estratégias que conectam Marketing, Vendas e Customer Success à geração e previsibilidade de receita.</p>
-        </div>
-        <span class="exp-toggle">+</span>
-      </summary>
-      <div class="exp-body">
-        <ul>
-          <li>Estruturação e gestão de indicadores de pipeline, forecast, performance e receita, transformando dados comerciais em análises e direcionamentos para tomada de decisão da liderança.</li>
-          <li>Desenvolvimento de estratégias de Growth e Go-to-Market, conectando geração de demanda, aquisição, outbound, inbound, Key Accounts e evolução da jornada comercial.</li>
-          <li>Estruturei e unifiquei o processo de Self-Checkout para empresas, gerando <strong>89 vendas e R$ 837 mil</strong> faturados em dois meses, com pico de R$ 229 mil em uma única semana.</li>
-          <li>Estruturação e evolução de processos comerciais e do ecossistema de CRM, garantindo qualidade dos dados, visibilidade da operação e maior previsibilidade do pipeline.</li>
-          <li>Desenvolvimento de automações, integrações e soluções com Inteligência Artificial para otimizar processos — incluindo a reestruturação completa do CRM em <strong>4 dias</strong> com apoio de um agente de IA e mais de <strong>R$ 70 mil</strong> em saving gerado por 18 projetos de IA e automação.</li>
-          <li>Desenvolvimento e gestão de programas de Sales Enablement, incluindo ramp-up de novos profissionais e treinamentos contínuos — o programa elevou os novos vendedores a <strong>158% da meta</strong> já no primeiro mês.</li>
-          <li>Condução de análises e projetos de melhoria contínua, identificando gargalos, riscos e oportunidades ao longo da operação comercial e traduzindo dados em ações práticas.</li>
-          <li>Interface estratégica entre áreas e parceiros, alinhando Marketing, Vendas, Customer Success e demais stakeholders em torno de prioridades comerciais, metas e resultados.</li>
-        </ul>
+  <div class="exp-feature reveal">
+    <div class="exp-feature-head">
+      <div class="exp-feature-badge">GC</div>
+      <div>
+        <div class="exp-feature-role-row"><h3>Analista Sênior de Inteligência Comercial e Growth</h3><span class="exp-pill">Atual</span></div>
+        <p class="exp-feature-meta">Gocase Brasil · desde janeiro de 2026 · São Paulo, Brasil</p>
       </div>
-    </details>
+    </div>
+    <p class="exp-feature-lead">Estruturação e evolução de processos, dados e estratégias que conectam Marketing, Vendas e Customer Success à geração e previsibilidade de receita.</p>
 
-    <details class="exp-card reveal">
-      <summary class="exp-top">
-        <div class="exp-badge">HO</div>
-        <div class="exp-head-text">
-          <div class="exp-role-row"><span class="exp-role">Consultor RevOps</span></div>
-          <p class="exp-meta">HUB&amp;OPS · jan/2024 – dez/2025 · 2 anos</p>
-          <p class="exp-lead">Consultoria para clientes de diferentes segmentos: organizações do setor social, clínicas médicas e odontológicas e empresas de arquitetura, apoiando a estruturação e maturação das operações comerciais.</p>
-        </div>
-        <span class="exp-toggle">+</span>
-      </summary>
-      <div class="exp-body">
-        <ul>
-          <li>Estruturei e governei CRMs, permitindo que os clientes tivessem maior visibilidade do funil, histórico de relacionamento centralizado e mais controle sobre o ciclo de vendas e pós-venda.</li>
-          <li>Reestruturei pipelines de vendas e Customer Success, além de regras de comunicação e handoffs entre áreas, reduzindo ruídos operacionais e aumentando a fluidez das oportunidades ao longo do funil.</li>
-          <li>Desenvolvi e apliquei treinamentos, playbooks e materiais de apoio, com maior padronização das abordagens comerciais e consistência na execução.</li>
-          <li>Mapeei e redesenhei processos internos, eliminando gargalos e retrabalho, o que resultou em operações mais eficientes e times menos dependentes de controles manuais.</li>
-          <li>Implementei ferramentas de sales engagement, facilitando o acompanhamento de leads e clientes e aumentando a frequência e a qualidade dos contatos comerciais.</li>
-        </ul>
-      </div>
-    </details>
+    <div class="exp-feature-highlights">
+      <div class="exp-hl"><span class="exp-hl-dot"></span>Unificação do processo de Self-Checkout para empresas, do zero à operação em escala.</div>
+      <div class="exp-hl"><span class="exp-hl-dot"></span>Reestruturação completa do CRM em 4 dias com apoio de um agente de IA.</div>
+      <div class="exp-hl"><span class="exp-hl-dot"></span>Programas de ramp-up e Sales Enablement para novos vendedores.</div>
+    </div>
 
-    <details class="exp-card reveal">
-      <summary class="exp-top">
-        <div class="exp-badge">HO</div>
-        <div class="exp-head-text">
-          <div class="exp-role-row"><span class="exp-role">Consultor de vendas</span></div>
-          <p class="exp-meta">HUB&amp;OPS · mai/2023 – jan/2024 · 9 meses</p>
-        </div>
-        <span class="exp-toggle">+</span>
-      </summary>
-      <div class="exp-body">
-        <ul>
-          <li>Criei fluxos e automações para qualificação, follow-ups e avanço de oportunidades, reduzindo tarefas operacionais repetitivas e melhorando a experiência do lead e do cliente durante o processo de compra.</li>
-          <li>Organizei e padronizei bases de dados no CRM, garantindo informações mais confiáveis, rastreáveis e prontas para análise.</li>
-          <li>Desenvolvi estratégias de vendas e abordagem corporativa B2B alinhadas aos objetivos de cada cliente, contribuindo para operações mais previsíveis e decisões menos dependentes de intuição.</li>
-        </ul>
-      </div>
-    </details>
+    <div class="exp-feature-metrics">
+      <div class="exp-metric"><strong data-count="837" data-prefix="89 vendas · R$" data-suffix="k">89 vendas · R$0k</strong><span>faturados em 2 meses no Self-Checkout</span></div>
+      <div class="exp-metric"><strong data-count="158" data-prefix="" data-suffix="%">0%</strong><span>da meta batida no 1º mês do ramp-up</span></div>
+      <div class="exp-metric"><strong data-count="70" data-prefix="R$" data-suffix="k">R$0k</strong><span>em saving com 18 projetos de IA e automação</span></div>
+    </div>
 
-    <details class="exp-card reveal">
-      <summary class="exp-top">
-        <div class="exp-badge">AL</div>
-        <div class="exp-head-text">
-          <div class="exp-role-row"><span class="exp-role">Revenue Operations Sr</span></div>
-          <p class="exp-meta">Academia Lendár[IA] · abr/2025 – out/2025 · 7 meses</p>
+    <details class="exp-feature-more">
+      <summary>Ver experiência completa</summary>
+      <ul>
+        <li>Estruturação e gestão de indicadores de pipeline, forecast, performance e receita, transformando dados comerciais em análises e direcionamentos para tomada de decisão da liderança.</li>
+        <li>Desenvolvimento de estratégias de Growth e Go-to-Market, conectando geração de demanda, aquisição, outbound, inbound, Key Accounts e evolução da jornada comercial.</li>
+        <li>Estruturei e unifiquei o processo de Self-Checkout para empresas, gerando <strong>89 vendas e R$ 837 mil</strong> faturados em dois meses, com pico de R$ 229 mil em uma única semana.</li>
+        <li>Estruturação e evolução de processos comerciais e do ecossistema de CRM, garantindo qualidade dos dados, visibilidade da operação e maior previsibilidade do pipeline.</li>
+        <li>Desenvolvimento de automações, integrações e soluções com Inteligência Artificial para otimizar processos — incluindo a reestruturação completa do CRM em <strong>4 dias</strong> com apoio de um agente de IA e mais de <strong>R$ 70 mil</strong> em saving gerado por 18 projetos de IA e automação.</li>
+        <li>Desenvolvimento e gestão de programas de Sales Enablement, incluindo ramp-up de novos profissionais e treinamentos contínuos — o programa elevou os novos vendedores a <strong>158% da meta</strong> já no primeiro mês.</li>
+        <li>Condução de análises e projetos de melhoria contínua, identificando gargalos, riscos e oportunidades ao longo da operação comercial e traduzindo dados em ações práticas.</li>
+        <li>Interface estratégica entre áreas e parceiros, alinhando Marketing, Vendas, Customer Success e demais stakeholders em torno de prioridades comerciais, metas e resultados.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="exp-compact-list reveal">
+
+    <div class="exp-group">
+      <p class="exp-group-company">HUB&amp;OPS</p>
+      <details class="exp-compact">
+        <summary class="exp-compact-top">
+          <span class="exp-compact-role">Consultor RevOps</span>
+          <span class="exp-compact-period">jan/2024 – dez/2025 · 2 anos</span>
+          <span class="exp-compact-toggle">+</span>
+        </summary>
+        <p class="exp-compact-lead">Consultoria em operações comerciais para clínicas, empresas de arquitetura e organizações do setor social.</p>
+        <div class="exp-compact-body">
+          <ul>
+            <li>Estruturei e governei CRMs, permitindo que os clientes tivessem maior visibilidade do funil, histórico de relacionamento centralizado e mais controle sobre o ciclo de vendas e pós-venda.</li>
+            <li>Reestruturei pipelines de vendas e Customer Success, além de regras de comunicação e handoffs entre áreas, reduzindo ruídos operacionais e aumentando a fluidez das oportunidades ao longo do funil.</li>
+            <li>Desenvolvi e apliquei treinamentos, playbooks e materiais de apoio, com maior padronização das abordagens comerciais e consistência na execução.</li>
+            <li>Mapeei e redesenhei processos internos, eliminando gargalos e retrabalho, o que resultou em operações mais eficientes e times menos dependentes de controles manuais.</li>
+            <li>Implementei ferramentas de sales engagement, facilitando o acompanhamento de leads e clientes e aumentando a frequência e a qualidade dos contatos comerciais.</li>
+          </ul>
         </div>
-        <span class="exp-toggle">+</span>
+      </details>
+      <details class="exp-compact">
+        <summary class="exp-compact-top">
+          <span class="exp-compact-role">Consultor de vendas</span>
+          <span class="exp-compact-period">mai/2023 – jan/2024 · 9 meses</span>
+          <span class="exp-compact-toggle">+</span>
+        </summary>
+        <p class="exp-compact-lead">Automação de qualificação de leads e padronização de dados comerciais no CRM.</p>
+        <div class="exp-compact-body">
+          <ul>
+            <li>Criei fluxos e automações para qualificação, follow-ups e avanço de oportunidades, reduzindo tarefas operacionais repetitivas e melhorando a experiência do lead e do cliente durante o processo de compra.</li>
+            <li>Organizei e padronizei bases de dados no CRM, garantindo informações mais confiáveis, rastreáveis e prontas para análise.</li>
+            <li>Desenvolvi estratégias de vendas e abordagem corporativa B2B alinhadas aos objetivos de cada cliente, contribuindo para operações mais previsíveis e decisões menos dependentes de intuição.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <details class="exp-compact standalone">
+      <summary class="exp-compact-top">
+        <span class="exp-compact-company">Academia Lendár[IA]</span>
+        <span class="exp-compact-role">Revenue Operations Sr</span>
+        <span class="exp-compact-period">abr/2025 – out/2025 · 7 meses</span>
+        <span class="exp-compact-toggle">+</span>
       </summary>
-      <div class="exp-body">
+      <p class="exp-compact-lead">Dashboards, lead scoring e padronização de dados comerciais no HubSpot.</p>
+      <div class="exp-compact-body">
         <ul>
           <li>Desenvolvi dashboards e painéis de controle para acompanhamento de métricas como win-rate, SLA, OTE, tempo médio por etapa, desempenho individual e oportunidades geradas.</li>
           <li>Padronizei e governei a base de dados por meio de automações de limpeza e formatação de telefone e e-mail, eliminação de registros duplicados e consolidação de campos redundantes.</li>
@@ -457,16 +497,15 @@ details[open] .exp-toggle{transform:rotate(45deg)}
       </div>
     </details>
 
-    <details class="exp-card reveal">
-      <summary class="exp-top">
-        <div class="exp-badge">RS</div>
-        <div class="exp-head-text">
-          <div class="exp-role-row"><span class="exp-role">Sales Operations e Revenue Operations</span></div>
-          <p class="exp-meta">Rocketseat · mar/2024 – abr/2025 · 1 ano e 2 meses</p>
-        </div>
-        <span class="exp-toggle">+</span>
+    <details class="exp-compact standalone">
+      <summary class="exp-compact-top">
+        <span class="exp-compact-company">Rocketseat</span>
+        <span class="exp-compact-role">Sales Operations e Revenue Operations</span>
+        <span class="exp-compact-period">mar/2024 – abr/2025 · 1 ano e 2 meses</span>
+        <span class="exp-compact-toggle">+</span>
       </summary>
-      <div class="exp-body">
+      <p class="exp-compact-lead">CRM unificado entre vendas, marketing, pós-venda, financeiro e RH, com playbooks e dashboards.</p>
+      <div class="exp-compact-body">
         <ul>
           <li>Estruturei e administrei o CRM HubSpot, integrando vendas, marketing, pós-venda, financeiro e RH, trazendo mais visibilidade do ciclo do cliente e reduzindo retrabalho entre áreas.</li>
           <li>Desenvolvi e executei estratégias de vendas e marketing B2B para geração e qualificação de leads, direcionando esforços para oportunidades mais aderentes ao ICP.</li>
@@ -482,48 +521,42 @@ details[open] .exp-toggle{transform:rotate(45deg)}
       </div>
     </details>
 
-    <details class="exp-card reveal">
-      <summary class="exp-top">
-        <div class="exp-badge">MB</div>
-        <div class="exp-head-text">
-          <div class="exp-role-row"><span class="exp-role">Sales Operations</span></div>
-          <p class="exp-meta">Minha Biblioteca · dez/2022 – mar/2024 · 1 ano e 4 meses · São Paulo, Brasil</p>
+    <div class="exp-group">
+      <p class="exp-group-company">Minha Biblioteca</p>
+      <details class="exp-compact">
+        <summary class="exp-compact-top">
+          <span class="exp-compact-role">Sales Operations</span>
+          <span class="exp-compact-period">dez/2022 – mar/2024 · 1 ano e 4 meses</span>
+          <span class="exp-compact-toggle">+</span>
+        </summary>
+        <p class="exp-compact-lead">Gestão de CRM, dashboards e análises de growth e market share.</p>
+        <div class="exp-compact-body">
+          <ul>
+            <li>Gestão e atualização do CRM: implementação e gerenciamento de automações e pipelines de vendas, visando otimizar o processo de vendas e garantir uma gestão eficaz de leads.</li>
+            <li>Desenvolvimento de materiais de apoio e treinamento para a equipe de vendas, garantindo as ferramentas necessárias para o sucesso.</li>
+            <li>Criação de dashboards e painéis em Excel e Power BI para monitoramento de performance e tomada de decisão estratégica.</li>
+            <li>Análise de market share e relatórios de engajamento de leads e conversões para otimizar as estratégias de marketing e vendas.</li>
+            <li>Relatórios das metas alcançadas e acompanhamento diário dos contratos em andamento, garantindo o cumprimento dos objetivos.</li>
+            <li>Análise de oportunidades de Growth, identificando e explorando oportunidades de upselling para aumentar a receita.</li>
+            <li>Suporte nos processos de Customer Success (CS) e mapeamento de processos para melhorar a jornada do cliente.</li>
+          </ul>
         </div>
-        <span class="exp-toggle">+</span>
-      </summary>
-      <div class="exp-body">
-        <ul>
-          <li>Gestão e atualização do CRM: implementação e gerenciamento de automações e pipelines de vendas, visando otimizar o processo de vendas e garantir uma gestão eficaz de leads.</li>
-          <li>Desenvolvimento de materiais de apoio e treinamento para a equipe de vendas, garantindo as ferramentas necessárias para o sucesso.</li>
-          <li>Criação de dashboards e painéis em Excel e Power BI para monitoramento de performance e tomada de decisão estratégica.</li>
-          <li>Análise de market share e relatórios de engajamento de leads e conversões para otimizar as estratégias de marketing e vendas.</li>
-          <li>Relatórios das metas alcançadas e acompanhamento diário dos contratos em andamento, garantindo o cumprimento dos objetivos.</li>
-          <li>Análise de oportunidades de Growth, identificando e explorando oportunidades de upselling para aumentar a receita.</li>
-          <li>Suporte nos processos de Customer Success (CS) e mapeamento de processos para melhorar a jornada do cliente.</li>
-        </ul>
+      </details>
+      <div class="exp-static">
+        <span class="exp-compact-role">Assistente comercial</span>
+        <span class="exp-compact-period">out/2022 – dez/2022 · 3 meses</span>
       </div>
-    </details>
+    </div>
 
-    <details class="exp-card reveal">
-      <summary class="exp-top">
-        <div class="exp-badge">MB</div>
-        <div class="exp-head-text">
-          <div class="exp-role-row"><span class="exp-role">Assistente comercial</span></div>
-          <p class="exp-meta">Minha Biblioteca · out/2022 – dez/2022 · 3 meses</p>
-        </div>
+    <details class="exp-compact standalone">
+      <summary class="exp-compact-top">
+        <span class="exp-compact-company">Black Box</span>
+        <span class="exp-compact-role">Trainee Sales Operations</span>
+        <span class="exp-compact-period">jan/2021 – out/2022 · 1 ano e 10 meses</span>
+        <span class="exp-compact-toggle">+</span>
       </summary>
-    </details>
-
-    <details class="exp-card reveal">
-      <summary class="exp-top">
-        <div class="exp-badge">BB</div>
-        <div class="exp-head-text">
-          <div class="exp-role-row"><span class="exp-role">Trainee Sales Operations</span></div>
-          <p class="exp-meta">Black Box · jan/2021 – out/2022 · 1 ano e 10 meses · Barueri, São Paulo, Brasil</p>
-        </div>
-        <span class="exp-toggle">+</span>
-      </summary>
-      <div class="exp-body">
+      <p class="exp-compact-lead">Dashboards, Salesforce e relatórios de performance comercial.</p>
+      <div class="exp-compact-body">
         <ul>
           <li>Análise do perfil e comportamento dos novos clientes para otimizar estratégias de vendas e marketing.</li>
           <li>Elaboração e envio de relatórios sobre dados contratuais, garantindo o acompanhamento adequado dos processos.</li>
@@ -537,15 +570,11 @@ details[open] .exp-toggle{transform:rotate(45deg)}
       </div>
     </details>
 
-    <details class="exp-card reveal">
-      <summary class="exp-top">
-        <div class="exp-badge">TJ</div>
-        <div class="exp-head-text">
-          <div class="exp-role-row"><span class="exp-role">Assistente administrativo</span></div>
-          <p class="exp-meta">Tribunal de Justiça de São Paulo · jan/2019 – dez/2019 · 1 ano · São Paulo, Brasil</p>
-        </div>
-      </summary>
-    </details>
+    <div class="exp-static standalone">
+      <span class="exp-compact-company">Tribunal de Justiça de São Paulo</span>
+      <span class="exp-compact-role">Assistente administrativo</span>
+      <span class="exp-compact-period">jan/2019 – dez/2019 · 1 ano</span>
+    </div>
 
   </div>
 
@@ -961,6 +990,16 @@ if(burger && navMobile){
   });
 }
 onScroll();
+
+// experience accordion: only one compact role open at a time
+var expCompacts = [].slice.call(document.querySelectorAll('.exp-compact'));
+expCompacts.forEach(function(d){
+  d.addEventListener('toggle', function(){
+    if(d.open){
+      expCompacts.forEach(function(other){ if(other !== d) other.open = false; });
+    }
+  });
+});
 
 // scroll reveal
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
