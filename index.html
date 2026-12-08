@@ -79,11 +79,7 @@ img{max-width:100%;display:block}
 .hero-blob-bg{position:absolute;top:-26px;right:-28px;width:112%;height:116%;background:var(--cyan-deep);opacity:.3;border-radius:32px;z-index:0}
 .hero-photo-frame{position:relative;z-index:1;width:100%;height:100%;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px -18px rgba(3,10,30,.55);border:3px solid rgba(255,255,255,.55)}
 .hero-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top}
-.hero-chip{position:absolute;z-index:2;background:#fff;border-radius:14px;padding:11px 16px;box-shadow:0 16px 36px -12px rgba(2,10,28,.45);display:flex;flex-direction:column;line-height:1.15}
-.hero-chip strong{font-family:var(--display);font-weight:800;font-size:1.28rem;color:#06202a}
-.hero-chip span{font-size:.7rem;color:#3c586b;font-weight:600;margin-top:2px;white-space:nowrap}
-.hero-chip-top{top:-16px;left:-24px}
-.hero-chip-bottom{bottom:-14px;right:-18px}
+.hero-name{font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,1.6vw,1.3rem);color:#fff;letter-spacing:.01em;margin-bottom:12px;opacity:.92}
 .hero-kicker{display:inline-flex;align-items:center;gap:8px;color:#06222a;background:rgba(255,255,255,.92);font-size:.8rem;font-weight:700;padding:6px 13px;border-radius:99px;margin-bottom:18px}
 .hero-kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--blue-solid)}
 .hero-title{font-weight:800;font-size:clamp(2rem,3.9vw,3.05rem);line-height:1.12;letter-spacing:-.01em;max-width:17ch;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.15)}
@@ -95,7 +91,7 @@ img{max-width:100%;display:block}
 .btn-ghost{border:1.5px solid rgba(255,255,255,.75);color:#fff;padding:12px 20px;border-radius:11px;text-decoration:none;font-size:.9rem;font-weight:600;background:rgba(255,255,255,.08);transition:background .15s}
 .btn-ghost:hover{background:rgba(255,255,255,.2)}
 @media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-photo-stage{max-width:220px;margin:8px auto 36px}}
-@media (max-width:420px){.hero-chip{padding:8px 12px}.hero-chip strong{font-size:1.02rem}.hero-chip span{font-size:.62rem}}
+@media (max-width:420px){.hero-name{font-size:1rem}}
 
 .enter{opacity:0;transform:translateY(14px);animation:enter .7s cubic-bezier(.2,.7,.3,1) forwards}
 .enter-2{animation-delay:.08s}.enter-3{animation-delay:.16s}.enter-4{animation-delay:.24s}
@@ -354,10 +350,11 @@ h2{font-weight:700;font-size:1.65rem;letter-spacing:-.01em;color:var(--ink)}
   <div class="wrap hero-inner">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="hero-kicker enter"><span class="dot"></span>RevOps &amp; Growth</span>
-        <h1 class="hero-title enter enter-2">Transformo dados comerciais em <em>decisões</em>, processos e automações que geram receita</h1>
-        <p class="hero-desc enter enter-3">Atuo na fronteira entre estratégia comercial, tecnologia e dados — estruturando operações, construindo sistemas com IA e conectando Marketing, Vendas e Customer Success em torno de previsibilidade de receita.</p>
-        <div class="hero-actions enter enter-4">
+        <p class="hero-name enter">Gean Malaquias</p>
+        <span class="hero-kicker enter enter-2"><span class="dot"></span>RevOps &amp; Growth</span>
+        <h1 class="hero-title enter enter-3">Transformo dados comerciais em <em>decisões</em>, processos e automações que geram receita</h1>
+        <p class="hero-desc enter enter-4">Atuo na fronteira entre estratégia comercial, tecnologia e dados — estruturando operações, construindo sistemas com IA e conectando Marketing, Vendas e Customer Success em torno de previsibilidade de receita.</p>
+        <div class="hero-actions enter enter-5">
           <a class="btn-primary" href="#projetos">Conhecer os projetos</a>
           <a class="btn-ghost" href="https://www.linkedin.com/in/geanmalaquias/">LinkedIn</a>
         </div>
@@ -365,8 +362,6 @@ h2{font-weight:700;font-size:1.65rem;letter-spacing:-.01em;color:var(--ink)}
       <div class="hero-photo-stage enter enter-2">
         <div class="hero-blob-bg" aria-hidden="true"></div>
         <div class="hero-photo-frame"><img alt="Gean Malaquias" src="img/avatar.jpg"></div>
-        <div class="hero-chip hero-chip-top"><strong>89</strong><span>vendas em 2 meses</span></div>
-        <div class="hero-chip hero-chip-bottom"><strong>R$837k</strong><span>faturados no período</span></div>
       </div>
     </div>
   </div>
