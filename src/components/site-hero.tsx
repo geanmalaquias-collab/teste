@@ -68,7 +68,6 @@ export function SiteHero() {
         ],
       }}
       navCta={{ label: "LinkedIn", href: LINKEDIN }}
-      navStatus={{ label: "Hoje", detail: "Gocase Brasil" }}
       name={{ first: "Gean", last: "Malaquias" }}
       intro={{
         roles: ["RevOps", "Growth", "Dados & IA"],

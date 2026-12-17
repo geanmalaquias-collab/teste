@@ -974,6 +974,7 @@ const HeroNavbar = () => {
           </m.span>
         </a>
 
+        {(NAV_STATUS.label || NAV_STATUS.detail) && (
         <m.p
           className='ea-nav-status'
           initial={{ opacity: 0 }}
@@ -987,6 +988,7 @@ const HeroNavbar = () => {
           </span>
           <span className='text-ea-ink'>{NAV_STATUS.detail}</span>
         </m.p>
+        )}
 
         <ul className='ea-nav-left'>
           {left.map((link, index) => (
