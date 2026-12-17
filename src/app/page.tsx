@@ -96,7 +96,12 @@ export default function Home() {
                               src={photo.src}
                               alt={photo.alt}
                               fill
-                              sizes="(min-width: 768px) 360px, 50vw"
+                              sizes={
+                                item.photos!.length % 2 === 1 && p === 0
+                                  ? "(min-width: 1024px) 560px, 90vw"
+                                  : "(min-width: 1024px) 280px, 45vw"
+                              }
+                              quality={90}
                               className="object-cover object-[center_35%]"
                             />
                           </div>
