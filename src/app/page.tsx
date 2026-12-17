@@ -67,9 +67,8 @@ export default function Home() {
               automações que geram receita
             </h1>
             <p className="mt-5 max-w-[58ch] text-muted-foreground">
-              Atuo na fronteira entre estratégia comercial, tecnologia e dados —
-              estruturando operações, construindo sistemas com IA e conectando
-              Marketing, Vendas e Customer Success em torno de previsibilidade de
+              Estruturo operações comerciais, construo sistemas com IA e conecto
+              Marketing, Vendas e Customer Success para dar mais previsibilidade à
               receita.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -105,8 +104,8 @@ export default function Home() {
           <p className="mb-2 text-sm font-semibold text-primary">Trajetória</p>
           <h2 className="font-display text-2xl font-semibold">Experiência profissional</h2>
           <p className="mt-2 text-muted-foreground">
-            De operação a estratégia: a evolução de um analista de dados comerciais
-            para um profissional de RevOps e Growth.
+            Nove cargos em operações comerciais e CRM, do setor público ao RevOps
+            e Growth na Gocase.
           </p>
         </div>
         <ExperienceTimeline items={experience} />
@@ -118,8 +117,8 @@ export default function Home() {
           <p className="mb-2 text-sm font-semibold text-primary">Cases</p>
           <h2 className="font-display text-2xl font-semibold">Projetos em destaque</h2>
           <p className="mt-2 text-muted-foreground">
-            Sistemas e automações que construí para transformar dados comerciais em
-            decisões e resultado.
+            Seis sistemas e automações com IA que venho construindo na operação
+            comercial.
           </p>
         </div>
         <BentoGrid
@@ -204,8 +203,8 @@ export default function Home() {
           <div>
             <p className="font-display font-semibold">Gean Malaquias</p>
             <p className="mt-1 max-w-[42ch] text-sm text-muted-foreground">
-              RevOps &amp; Growth Sênior — estratégia comercial, dados e automação com
-              IA.
+              RevOps &amp; Growth Sênior focado em dados, automação e IA aplicados
+              à operação comercial.
             </p>
           </div>
           <div className="flex gap-3">
