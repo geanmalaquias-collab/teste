@@ -226,3 +226,30 @@ export const stack = [
   { title: "Dados & BI", tags: ["Metabase", "Power BI", "Looker Studio", "SQL"] },
   { title: "Growth & Gestão", tags: ["Google Chat", "UTM Tracking", "BPMN"] },
 ];
+
+export const companyBadges: Record<string, { initials: string; color: string }> = {
+  "Gocase Brasil": { initials: "GB", color: "#2fd4e8" },
+  "HUB&OPS": { initials: "HO", color: "#60a5fa" },
+  "Academia Lendár[IA]": { initials: "AL", color: "#c084fc" },
+  Rocketseat: { initials: "RS", color: "#fb923c" },
+  "Minha Biblioteca": { initials: "MB", color: "#34d399" },
+  "Black Box": { initials: "BB", color: "#94a3b8" },
+  "Tribunal de Justiça de São Paulo": { initials: "TJ", color: "#f87171" },
+};
+
+function startYear(period: string): string {
+  const match = period.match(/\d{4}/);
+  return match ? match[0] : "";
+}
+
+export const experienceByYear: { year: string; items: ExperienceItem[] }[] = (() => {
+  const map = new Map<string, ExperienceItem[]>();
+  for (const item of experience) {
+    const year = startYear(item.period);
+    if (!map.has(year)) map.set(year, []);
+    map.get(year)!.push(item);
+  }
+  return Array.from(map.entries())
+    .sort((a, b) => Number(b[0]) - Number(a[0]))
+    .map(([year, items]) => ({ year, items }));
+})();

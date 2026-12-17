@@ -9,9 +9,9 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { StatsCards } from "@/components/ui/stats-cards";
-import ExperienceTimeline from "@/components/ui/experience-timeline";
+import { Timeline } from "@/components/ui/timeline";
 import { BentoGrid } from "@/components/ui/bento-grid";
-import { stats, experience, projects, credentials, stack } from "@/lib/data";
+import { stats, experienceByYear, companyBadges, projects, credentials, stack } from "@/lib/data";
 
 const projectIcons = [Bot, GraduationCap, LayoutDashboard, Mail, AlertTriangle, Store];
 
@@ -108,8 +108,72 @@ export default function Home() {
             e Growth na Gocase.
           </p>
         </div>
-        <ExperienceTimeline items={experience} />
       </section>
+      <Timeline
+        data={experienceByYear.map(({ year, items }) => ({
+          title: year,
+          content: (
+            <div className="space-y-6 max-w-3xl">
+              {items.map((item) => {
+                const badge = companyBadges[item.company];
+                return (
+                  <div
+                    key={item.title + item.company}
+                    className="rounded-xl border border-border bg-card p-5"
+                  >
+                    <div className="flex items-start gap-3">
+                      {badge && (
+                        <div
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-background"
+                          style={{ backgroundColor: badge.color }}
+                        >
+                          {badge.initials}
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <p className="font-display font-semibold text-foreground">
+                          {item.title}
+                          {item.current && (
+                            <span className="ml-2 rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold text-primary">
+                              Atual
+                            </span>
+                          )}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          {item.company} · {item.period}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="mt-3 text-sm text-muted-foreground">{item.description}</p>
+                    {item.highlights && (
+                      <ul className="mt-3 space-y-1.5">
+                        {item.highlights.map((h) => (
+                          <li key={h} className="flex gap-2 text-sm text-muted-foreground">
+                            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
+                            {h}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {item.tags && (
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {item.tags.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-md bg-white/5 px-2 py-1 text-xs text-muted-foreground"
+                          >
+                            #{t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ),
+        }))}
+      />
 
       {/* PROJETOS */}
       <section id="projetos" className="mx-auto max-w-5xl px-6 py-14">
