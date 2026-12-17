@@ -178,6 +178,8 @@ export interface EliasProps {
   labels?: { nav?: string; socials?: string }
   /** The hero section's id. Default: top */
   id?: string
+  /** Plays the opening ink splash before the hero. Default: true */
+  showSplash?: boolean
   /** The self-writing letter to tomorrow; omit to hide it */
   letter?: EliasLetter
   /** Social links at the bottom. Default: none */
@@ -294,6 +296,7 @@ interface EliasContextValue {
   NAME_SCALE: EliasNameScale
   LABELS: { nav: string; socials: string }
   ID: string
+  SHOW_SPLASH: boolean
 }
 
 const EMPTY_LETTER: EliasLetter = { eyebrow: '', greeting: '', stamp: '', postmark: '', seal: '', sealing: '', messages: [], counter: '' }
@@ -1696,7 +1699,7 @@ const SPOT_SPRING = { stiffness: 380, damping: 36, mass: 0.6 }
  */
 const HeroSection = () => {
   // Context
-  const { BOOKS, ID, IMAGES, LETTER: letter, MOTION, NAME, REDUCED } = useElias()
+  const { BOOKS, ID, IMAGES, LETTER: letter, MOTION, NAME, REDUCED, SHOW_SPLASH } = useElias()
 
   // States
   const [opened, setOpened] = useState(false)
@@ -1742,7 +1745,7 @@ const HeroSection = () => {
   const spotActive = depthActive && composition && spotReady
 
   // The entrance waits for the splash to open, or plays at once when the visitor asks for reduced motion
-  const started = opened || prefersReduced
+  const started = opened || prefersReduced || !SHOW_SPLASH
 
   // The custom cursor replaces the system one only with a mouse, and never under reduced motion
   const cursorActive = finePointer && !prefersReduced
@@ -1835,7 +1838,7 @@ const HeroSection = () => {
     >
       <AuthorInkFilters />
       {cursorActive && <InkCursor />}
-      {!prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
+      {SHOW_SPLASH && !prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
 
       <IntroContext.Provider value={started}>
         <HeroNavbar />
@@ -3422,7 +3425,8 @@ const Elias = ({
   theme,
   nameScale,
   labels,
-  id = 'top'
+  id = 'top',
+  showSplash = true
 }: EliasProps) => {
   const THEME: EliasTheme = { ...DEFAULT_THEME, ...theme }
   const NAME_SCALE: EliasNameScale = { ...DEFAULT_NAME_SCALE, ...nameScale }
@@ -3474,7 +3478,8 @@ const Elias = ({
     THEME,
     NAME_SCALE,
     LABELS: { nav: labels?.nav ?? 'Main', socials: labels?.socials ?? 'Social links' },
-    ID: id
+    ID: id,
+    SHOW_SPLASH: showSplash
   }
 
   return (

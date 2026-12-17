@@ -55,6 +55,7 @@ export function SiteHero() {
   return (
     <Elias
       id="inicio"
+      showSplash={false}
       brand={{ name: "Gean", href: "#inicio" }}
       navLinks={{
         left: [
