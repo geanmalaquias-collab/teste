@@ -153,9 +153,15 @@ export default function Home() {
               {label as string}
             </p>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {(items as { title: string; meta: string }[]).map((c) => (
+              {(items as { title: string; meta: string; image?: string }[]).map((c) => (
                 <div key={c.title} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4">
-                  <GraduationCap className="h-5 w-5 shrink-0 text-primary" />
+                  {c.image ? (
+                    <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-border">
+                      <Image src={c.image} alt={c.title} fill className="object-cover" />
+                    </div>
+                  ) : (
+                    <GraduationCap className="h-5 w-5 shrink-0 text-primary" />
+                  )}
                   <div>
                     <p className="text-sm font-semibold leading-snug">{c.title}</p>
                     <p className="mt-0.5 text-xs text-muted-foreground">{c.meta}</p>

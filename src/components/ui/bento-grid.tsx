@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
@@ -14,6 +15,7 @@ export interface BentoItem {
   href?: string;
   colSpan?: number;
   hasPersistentHover?: boolean;
+  images?: string[];
 }
 
 interface BentoGridProps {
@@ -47,6 +49,25 @@ export function BentoGrid({ items }: BentoGridProps) {
             </div>
 
             <div className="relative flex flex-col space-y-3">
+              {item.images && item.images.length > 0 && (
+                <div
+                  className={cn(
+                    "grid gap-1.5 -mx-5 -mt-5 mb-1 overflow-hidden",
+                    item.images.length > 1 ? "grid-cols-3" : "grid-cols-1"
+                  )}
+                >
+                  {item.images.slice(0, 3).map((src, i) => (
+                    <div key={src} className="relative aspect-[4/3] bg-muted/40">
+                      <Image
+                        src={src}
+                        alt={`${item.title} — captura ${i + 1}`}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
               <div className="flex items-center justify-between">
                 <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-primary/10 text-primary group-hover:bg-primary/20 transition-all duration-300">
                   {item.icon}

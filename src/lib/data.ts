@@ -152,6 +152,11 @@ export const projects: BentoItem[] = [
     tags: ["Agentes de IA", "Instagram", "LinkedIn", "HubSpot"],
     colSpan: 2,
     hasPersistentHover: true,
+    images: [
+      "/img/gomind-prospeccao.jpg",
+      "/img/gomind-atendimento.jpg",
+      "/img/gomind-dados.jpg",
+    ],
   },
   {
     title: "Ramp-up 90 dias",
@@ -161,6 +166,11 @@ export const projects: BentoItem[] = [
     status: "Em produção",
     tags: ["Ramp-up", "Trilhas", "Avaliação com IA"],
     colSpan: 2,
+    images: [
+      "/img/rampup-onboarding.jpg",
+      "/img/rampup-trilhas.jpg",
+      "/img/rampup-jornada.jpg",
+    ],
   },
   {
     title: "Cockpit de gestão comercial",
@@ -195,12 +205,12 @@ export const projects: BentoItem[] = [
 export const credentials = {
   posGraduacao: [
     { title: "MBA em Tecnologia para Negócios: AI, Data Science e Big Data", meta: "PUC-RS · concluído em jul/2026" },
-    { title: "MBA em Inteligência de Mercado", meta: "Anhanguera Educacional · 360h · jul/2025" },
-    { title: "MBA em Gestão Estratégica de Negócios", meta: "Anhanguera Educacional · 360h · jan/2025" },
+    { title: "MBA em Inteligência de Mercado", meta: "Anhanguera Educacional · 360h · jul/2025", image: "/img/cert-mba-inteligencia-mercado.jpg" },
+    { title: "MBA em Gestão Estratégica de Negócios", meta: "Anhanguera Educacional · 360h · jan/2025", image: "/img/cert-mba-gestao-estrategica.jpg" },
   ],
   graduacao: [
-    { title: "Tecnólogo em Gestão Comercial", meta: "Universidade São Judas Tadeu · diploma · jun/2024" },
-    { title: "Tecnólogo em Gestão Financeira", meta: "UNICID · diploma · 2022 – dez/2023" },
+    { title: "Tecnólogo em Gestão Comercial", meta: "Universidade São Judas Tadeu · diploma · jun/2024", image: "/img/diploma-gestao-comercial.jpg" },
+    { title: "Tecnólogo em Gestão Financeira", meta: "UNICID · diploma · 2022 – dez/2023", image: "/img/diploma-gestao-financeira.jpg" },
     { title: "Curso Superior de Tecnologia (CST) em Gestão Comercial", meta: "Fatec Ipiranga Pastor Eneas Tognini · jan/2022 – mar/2024" },
   ],
   certificacoes: [
