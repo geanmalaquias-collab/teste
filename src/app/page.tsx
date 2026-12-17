@@ -10,10 +10,11 @@ import {
 } from "lucide-react";
 import { SiteHero } from "@/components/site-hero";
 import { SiteNav } from "@/components/site-nav";
+import { StackMarquee } from "@/components/stack-marquee";
 import { StatsCards } from "@/components/ui/stats-cards";
 import { Timeline } from "@/components/ui/timeline";
 import { BentoGrid } from "@/components/ui/bento-grid";
-import { stats, experienceByYear, companyBadges, projects, credentials, stack } from "@/lib/data";
+import { stats, experienceByYear, companyBadges, projects, credentials } from "@/lib/data";
 
 const projectIcons = [Bot, GraduationCap, LayoutDashboard, Mail, AlertTriangle, Store];
 
@@ -176,23 +177,7 @@ export default function Home() {
           <p className="mb-2 text-sm font-semibold text-primary">Ferramentas</p>
           <h2 className="font-display text-2xl font-semibold">Stack</h2>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {stack.map((s) => (
-            <div key={s.title} className="rounded-xl border border-border bg-card p-5">
-              <p className="mb-3 flex items-center gap-2 text-sm font-semibold">
-                <span className="h-2 w-2 rounded-full bg-primary" />
-                {s.title}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {s.tags.map((t) => (
-                  <span key={t} className="rounded-md border border-border bg-white/5 px-2.5 py-1 text-xs text-muted-foreground">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+        <StackMarquee />
       </section>
 
       {/* FOOTER */}

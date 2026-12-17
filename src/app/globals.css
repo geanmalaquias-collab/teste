@@ -73,6 +73,25 @@
   --font-display: var(--font-display);
 }
 
+/* Marquee (Tailwind v4 has no tailwind.config.js: the animation lives in @theme) */
+@theme {
+  --animate-marquee: marquee var(--duration, 30s) linear infinite;
+  --animate-marquee-reverse: marquee var(--duration, 30s) linear infinite reverse;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation-play-state: paused;
+  }
+}
+
 /* In the base layer so utility classes (and the hero's own font classes) can override them */
 @layer base {
   * { border-color: var(--border); }
