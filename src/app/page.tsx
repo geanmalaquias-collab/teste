@@ -11,6 +11,7 @@ import {
 import { SiteHero } from "@/components/site-hero";
 import { SiteNav } from "@/components/site-nav";
 import { StackMarquee } from "@/components/stack-marquee";
+import { Recommendations } from "@/components/recommendations";
 import { StatsCards } from "@/components/ui/stats-cards";
 import { Timeline } from "@/components/ui/timeline";
 import { BentoGrid } from "@/components/ui/bento-grid";
@@ -133,6 +134,11 @@ export default function Home() {
           </a>
           .
         </p>
+      </section>
+
+      {/* RECOMENDAÇÕES */}
+      <section id="recomendacoes" className="mx-auto max-w-6xl px-6">
+        <Recommendations />
       </section>
 
       {/* FORMAÇÃO */}

@@ -7,6 +7,7 @@ const LINKS: [string, string][] = [
   ["Resultados", "#resultados"],
   ["Experiência", "#experiencia"],
   ["Projetos", "#projetos"],
+  ["Recomendações", "#recomendacoes"],
   ["Formação", "#formacao"],
   ["Stack", "#stack"],
 ];
