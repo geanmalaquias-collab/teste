@@ -8,6 +8,8 @@ import {
   Store,
   ExternalLink,
 } from "lucide-react";
+import { SiteHero } from "@/components/site-hero";
+import { SiteNav } from "@/components/site-nav";
 import { StatsCards } from "@/components/ui/stats-cards";
 import { Timeline } from "@/components/ui/timeline";
 import { BentoGrid } from "@/components/ui/bento-grid";
@@ -18,76 +20,8 @@ const projectIcons = [Bot, GraduationCap, LayoutDashboard, Mail, AlertTriangle, 
 export default function Home() {
   return (
     <div className="min-h-screen">
-      {/* NAV */}
-      <nav className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-          <a href="#inicio" className="flex items-center gap-2.5 font-display font-semibold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-blue-600 text-xs font-bold text-primary-foreground">
-              GM
-            </span>
-            Gean Malaquias
-          </a>
-          <ul className="hidden gap-1 text-sm text-muted-foreground md:flex">
-            {[
-              ["Início", "#inicio"],
-              ["Resultados", "#resultados"],
-              ["Experiência", "#experiencia"],
-              ["Projetos", "#projetos"],
-              ["Formação", "#formacao"],
-              ["Stack", "#stack"],
-            ].map(([label, href]) => (
-              <li key={href}>
-                <a href={href} className="rounded-md px-3 py-2 hover:bg-accent hover:text-foreground">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a
-            href="https://www.linkedin.com/in/geanmalaquias/"
-            className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
-          >
-            LinkedIn
-          </a>
-        </div>
-      </nav>
-
-      {/* HERO */}
-      <header id="inicio" className="mx-auto max-w-5xl px-6 py-20">
-        <div className="grid items-center gap-10 md:grid-cols-[1.2fr_.8fr]">
-          <div>
-            <p className="mb-3 font-display font-semibold text-foreground/90">Gean Malaquias</p>
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 text-sm font-semibold text-background">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              RevOps &amp; Growth
-            </span>
-            <h1 className="max-w-[17ch] font-display text-4xl font-extrabold leading-[1.1] md:text-5xl">
-              Transformo dados comerciais em{" "}
-              <em className="not-italic text-primary">decisões</em>, processos e
-              automações que geram receita
-            </h1>
-            <p className="mt-5 max-w-[58ch] text-muted-foreground">
-              Estruturo operações comerciais, construo sistemas com IA e conecto
-              Marketing, Vendas e Customer Success para dar mais previsibilidade à
-              receita.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#projetos" className="rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground">
-                Conhecer os projetos
-              </a>
-              <a
-                href="https://www.linkedin.com/in/geanmalaquias/"
-                className="rounded-xl border border-border px-5 py-3 text-sm font-semibold"
-              >
-                LinkedIn
-              </a>
-            </div>
-          </div>
-          <div className="relative mx-auto aspect-[3/4] w-full max-w-[280px] overflow-hidden rounded-[26px] border border-border shadow-2xl">
-            <Image src="/img/avatar.jpg" alt="Gean Malaquias" fill className="object-cover object-top" />
-          </div>
-        </div>
-      </header>
+      <SiteNav heroId="inicio" />
+      <SiteHero />
 
       {/* RESULTADOS */}
       <section id="resultados" className="mx-auto max-w-5xl px-6 py-14">
