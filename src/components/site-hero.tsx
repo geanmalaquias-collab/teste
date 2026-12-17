@@ -77,10 +77,10 @@ export function SiteHero() {
           "Estruturo operações comerciais, construo sistemas com IA e conecto Marketing, Vendas e Customer Success.",
       }}
       portrait={{
-        src: "/img/avatar-cutout.webp",
-        width: 720,
-        height: 913,
-        alt: "Gean Malaquias, de óculos e camiseta preta, sorrindo com a mão no queixo",
+        src: "/img/avatar-hero.webp",
+        width: 504,
+        height: 752,
+        alt: "Gean Malaquias, de camiseta azul e braços cruzados, sorrindo",
       }}
       books={PROJECT_BOOKS}
       bookCard={{
