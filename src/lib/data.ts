@@ -17,6 +17,11 @@ export const experience: ExperienceItem[] = [
     current: true,
     description:
       "Estruturação e evolução de processos, dados e estratégias que conectam Marketing, Vendas e Customer Success à geração e previsibilidade de receita.",
+    photos: [
+      { src: "/img/team/gocase-time.webp", alt: "Time da Gocase reunido no escritório" },
+      { src: "/img/team/gocase-estande-1.webp", alt: "Equipe da Gocase no estande da marca em uma feira" },
+      { src: "/img/team/gocase-estande-2.webp", alt: "Equipe da Gocase de camiseta azul em frente ao estande laranja" },
+    ],
     tags: ["RevOps", "Growth", "HubSpot", "IA"],
     highlights: [
       "Estruturei e geri indicadores de pipeline, forecast, performance e receita, traduzindo os dados em direcionamentos para a tomada de decisão da liderança.",
@@ -77,6 +82,9 @@ export const experience: ExperienceItem[] = [
     period: "mar/2024 – abr/2025 · 1 ano e 2 meses",
     description:
       "Administração do CRM HubSpot integrando vendas, marketing, pós-venda, financeiro e RH, com estratégias de expansão e retenção.",
+    photos: [
+      { src: "/img/team/rocketseat-time.webp", alt: "Equipe da Rocketseat reunida" },
+    ],
     tags: ["HubSpot", "BPMN", "Retenção"],
     highlights: [
       "Estruturei e administrei o CRM HubSpot, integrando vendas, marketing, pós-venda, financeiro e RH, trazendo mais visibilidade do ciclo do cliente e reduzindo retrabalho entre áreas.",
@@ -97,6 +105,10 @@ export const experience: ExperienceItem[] = [
     period: "dez/2022 – mar/2024 · 1 ano e 4 meses · São Paulo, Brasil",
     description:
       "Gestão de CRM, dashboards em Excel/Power BI e análises de market share para apoiar decisão estratégica.",
+    photos: [
+      { src: "/img/team/minha-biblioteca-time.webp", alt: "Equipe da Minha Biblioteca reunida" },
+      { src: "/img/team/minha-biblioteca-confra.webp", alt: "Confraternização da Minha Biblioteca em Atibaia, 2023" },
+    ],
     tags: ["Power BI", "Excel", "CRM"],
     highlights: [
       "Gerenciei e atualizei o CRM, implementando automações e pipelines de vendas para otimizar o processo comercial e garantir uma gestão eficaz de leads.",
@@ -121,6 +133,9 @@ export const experience: ExperienceItem[] = [
     period: "jan/2021 – out/2022 · 1 ano e 10 meses · Barueri, São Paulo, Brasil",
     description:
       "Dashboards, Salesforce e análise de dados de vendas para otimizar estratégias comerciais.",
+    photos: [
+      { src: "/img/team/blackbox-novembro-azul.webp", alt: "Equipe da Black Box na ação Novembro Azul" },
+    ],
     tags: ["Salesforce", "Dashboards"],
     highlights: [
       "Analisei o perfil e comportamento dos novos clientes para otimizar estratégias de vendas e marketing.",

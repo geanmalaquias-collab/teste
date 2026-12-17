@@ -8,6 +8,7 @@ import {
   Store,
   ExternalLink,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { SiteHero } from "@/components/site-hero";
 import { SiteNav } from "@/components/site-nav";
 import { StackMarquee } from "@/components/stack-marquee";
@@ -81,6 +82,27 @@ export default function Home() {
                       </div>
                     </div>
                     <p className="mt-3 text-sm text-muted-foreground">{item.description}</p>
+                    {item.photos && (
+                      <div className="mt-4 grid grid-cols-2 gap-3">
+                        {item.photos.map((photo, p) => (
+                          <div
+                            key={photo.src}
+                            className={cn(
+                              "relative h-36 overflow-hidden rounded-lg border border-border md:h-48",
+                              item.photos!.length % 2 === 1 && p === 0 && "col-span-2 md:h-56"
+                            )}
+                          >
+                            <Image
+                              src={photo.src}
+                              alt={photo.alt}
+                              fill
+                              sizes="(min-width: 768px) 360px, 50vw"
+                              className="object-cover object-[center_35%]"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
                     {item.highlights && (
                       <ul className="mt-3 space-y-1.5">
                         {item.highlights.map((h) => (

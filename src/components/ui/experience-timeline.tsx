@@ -11,6 +11,8 @@ export interface ExperienceItem {
   description: string;
   tags: string[];
   highlights?: string[];
+  /** Team photos from the role, shown as a grid in the card */
+  photos?: { src: string; alt: string }[];
 }
 
 export default function ExperienceTimeline({
